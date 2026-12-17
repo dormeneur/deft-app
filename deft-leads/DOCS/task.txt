@@ -1,0 +1,312 @@
+Alright.
+We’ll build this in stages so you actually understand and can scale it later.
+
+# STEP 1 — Create the Project
+
+Create folder:
+
+```text id="ukn4t8"
+deft-leads
+```
+
+Open in VS Code.
+
+---
+
+# STEP 2 — Setup Environment
+
+Open terminal:
+
+```bash id="fd1drk"
+python -m venv venv
+```
+
+Activate:
+
+```bash id="jlwm3o"
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash id="3m80hk"
+pip install playwright pandas
+```
+
+Install Playwright browsers:
+
+```bash id="3ssgk5"
+playwright install
+```
+
+---
+
+# STEP 3 — Create Files
+
+Create:
+
+```text id="ij9onx"
+main.py
+scraper.py
+extractors.py
+utils.py
+```
+
+---
+
+# STEP 4 — First Working Scraper
+
+Put this inside `main.py`
+
+```python
+from scraper import scrape_google_maps
+
+if __name__ == "__main__":
+    scrape_google_maps("restaurants in bangkok")
+```
+
+---
+
+# STEP 5 — Core Scraper
+
+Put this inside `scraper.py`
+
+```python
+import time
+import pandas as pd
+
+from playwright.sync_api import sync_playwright
+
+
+def scrape_google_maps(search_query):
+    data = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=False,
+            slow_mo=100
+        )
+
+        page = browser.new_page()
+
+        print("Opening Google Maps...")
+        page.goto("https://www.google.com/maps", timeout=60000)
+
+        page.wait_for_timeout(5000)
+
+        search_box = page.locator('input[id="searchboxinput"]')
+        search_box.fill(search_query)
+
+        page.keyboard.press("Enter")
+
+        page.wait_for_timeout(5000)
+
+        print("Scrolling results...")
+
+        previous_count = 0
+
+        while True:
+            page.mouse.wheel(0, 10000)
+            page.wait_for_timeout(3000)
+
+            listings = page.locator('a[href*="/place/"]')
+
+            count = listings.count()
+
+            print(f"Listings found: {count}")
+
+            if count == previous_count:
+                break
+
+            previous_count = count
+
+        print("Collecting listing URLs...")
+
+        urls = []
+
+        for i in range(listings.count()):
+            try:
+                url = listings.nth(i).get_attribute("href")
+
+                if url and url not in urls:
+                    urls.append(url)
+
+            except Exception:
+                pass
+
+        print(f"Collected {len(urls)} URLs")
+
+        for idx, url in enumerate(urls):
+            try:
+                print(f"[{idx+1}/{len(urls)}] Visiting")
+
+                page.goto(url, timeout=60000)
+
+                page.wait_for_timeout(4000)
+
+                name = ""
+                category = ""
+                rating = ""
+                reviews = ""
+                website = ""
+                phone = ""
+
+                try:
+                    name = page.locator('h1').first.inner_text()
+                except:
+                    pass
+
+                try:
+                    category = page.locator('button[jsaction*="category"]').first.inner_text()
+                except:
+                    pass
+
+                try:
+                    rating = page.locator('div[role="img"]').first.get_attribute("aria-label")
+                except:
+                    pass
+
+                try:
+                    reviews = page.locator('button[jsaction*="pane.rating"]').first.inner_text()
+                except:
+                    pass
+
+                try:
+                    website = page.locator('a[data-item-id="authority"]').first.get_attribute("href")
+                except:
+                    pass
+
+                try:
+                    phone = page.locator('button[data-item-id^="phone"]').first.inner_text()
+                except:
+                    pass
+
+                has_website = "Yes" if website else "No"
+
+                data.append({
+                    "Business Name": name,
+                    "Category": category,
+                    "Review Count": reviews,
+                    "Rating": rating,
+                    "Has Website": has_website,
+                    "Website": website,
+                    "Phone": phone,
+                    "Google Maps URL": url
+                })
+
+                print(name)
+
+            except Exception as e:
+                print(f"Error: {e}")
+
+        df = pd.DataFrame(data)
+
+        df.to_csv("restaurants.csv", index=False)
+
+        print("Saved restaurants.csv")
+
+        browser.close()
+```
+
+---
+
+# STEP 6 — Run It
+
+In terminal:
+
+```bash id="a6l63m"
+python main.py
+```
+
+---
+
+# What Will Happen
+
+Browser opens automatically.
+
+It will:
+
+1. Open Google Maps
+2. Search restaurants in Bangkok
+3. Scroll results
+4. Collect place URLs
+5. Visit each business
+6. Extract data
+7. Save CSV
+
+---
+
+# EXPECTED PROBLEMS
+
+Google Maps changes selectors often.
+
+So:
+
+* some fields may fail
+* scrolling may stop early
+* some duplicates may happen
+
+This is normal.
+
+We’ll improve it gradually.
+
+---
+
+# IMPORTANT
+
+When Google asks:
+
+* CAPTCHA
+* sign in
+* suspicious traffic
+
+STOP scraping temporarily.
+
+Do NOT hammer requests.
+
+---
+
+# Your Immediate Goal
+
+Get:
+
+```text id="2iqsmo"
+100 working restaurant leads
+```
+
+That’s enough to start outreach.
+
+---
+
+# AFTER THIS WORKS
+
+Next upgrades:
+
+1. Better scrolling engine
+2. Duplicate removal
+3. Website scraping
+4. Email extraction
+5. Instagram extraction
+6. Lead scoring
+7. Multi-query scraping
+8. Auto niche scraping
+9. SQLite/Postgres database
+10. Parallel scraping safely
+
+---
+
+# VERY IMPORTANT BUSINESS ADVICE
+
+The scraper itself is not the business advantage.
+
+The advantage is:
+
+* filtering good leads
+* personalized outreach
+* fast delivery
+* niche templates
+* consistent follow-up
+
+Most people stop at “I scraped data.”
+
+That’s the easy part.

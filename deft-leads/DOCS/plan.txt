@@ -1,0 +1,316 @@
+Good. Your setup is actually ideal for a first scalable version.
+
+For your use case, the best approach is:
+
+```text id="b4bj0o"
+Python + Playwright
++
+Visible browser (NOT headless initially)
++
+Human-like scrolling
++
+CSV export
+```
+
+Do NOT start with aggressive fully-headless scraping.
+Google Maps detects that quickly.
+
+For hundreds of businesses, semi-human automation is safer and easier.
+
+---
+
+# What We’ll Build
+
+Input:
+
+```text id="1n4oj3"
+"restaurants in bangkok"
+```
+
+Output CSV:
+
+| Name | Category | Reviews | Rating | Website | Has Website | Phone | Email | Instagram |
+| ---- | -------- | ------- | ------ | ------- | ----------- | ----- | ----- | --------- |
+
+---
+
+# Project Structure
+
+Create:
+
+```text id="x7z8oj"
+deft-leads/
+│
+├── main.py
+├── scraper.py
+├── extractors.py
+├── utils.py
+├── requirements.txt
+├── output/
+│   └── restaurants.csv
+└── data/
+```
+
+---
+
+# STEP 1 — Create Virtual Environment
+
+Open terminal in VS Code:
+
+```bash
+python -m venv venv
+```
+
+Activate:
+
+```bash
+venv\Scripts\activate
+```
+
+---
+
+# STEP 2 — Install Packages
+
+```bash
+pip install playwright pandas
+```
+
+Then install browsers:
+
+```bash
+playwright install
+```
+
+---
+
+# STEP 3 — requirements.txt
+
+```txt
+playwright
+pandas
+```
+
+---
+
+# STEP 4 — Important Strategy
+
+Google Maps has:
+
+* infinite scrolling
+* lazy loading
+* anti-bot behavior
+
+So we will:
+
+* open browser visibly
+* search restaurants
+* scroll slowly
+* collect business URLs first
+* then visit each business
+
+This is MUCH more reliable.
+
+---
+
+# STEP 5 — Data Collection Pipeline
+
+```text id="c6f24n"
+Search Query
+↓
+Scroll Results Feed
+↓
+Collect Business Links
+↓
+Visit Each Business
+↓
+Extract Data
+↓
+Save CSV
+```
+
+---
+
+# STEP 6 — Main Scraper Logic
+
+Your scraper will:
+
+1. Open Google Maps
+2. Search:
+
+   ```text
+   restaurants in bangkok
+   ```
+3. Scroll results panel
+4. Collect all listing URLs
+5. Visit each listing
+6. Extract:
+
+   * name
+   * category
+   * reviews
+   * rating
+   * website
+   * phone
+7. Detect Instagram/email from website if available later
+
+---
+
+# IMPORTANT
+
+Instagram/email usually WON’T appear directly on Google Maps.
+
+So:
+
+* first scrape website URL
+* then optionally scrape website homepage for:
+
+  * email
+  * Instagram link
+
+This is much easier and cleaner.
+
+---
+
+# Recommended Phase 1
+
+First ONLY collect:
+
+* name
+* category
+* reviews
+* rating
+* website
+* phone
+* maps URL
+
+Once stable:
+
+* add website scraping
+
+Do not overcomplicate v1.
+
+---
+
+# Google Maps Selectors Change Often
+
+So avoid brittle selectors.
+
+Use:
+
+* aria-labels
+* role selectors
+* href patterns
+
+Playwright is very good for this.
+
+---
+
+# VERY IMPORTANT TIP
+
+Do NOT:
+
+* run 20 tabs at once
+* scrape too fast
+* headless immediately
+
+Do:
+
+* 1 browser
+* small delays
+* human-like timing
+
+You only need hundreds, not millions.
+
+---
+
+# Your First Goal
+
+Scrape:
+
+```text id="3qcyui"
+300-500 Bangkok restaurants
+```
+
+That alone is enough to get clients.
+
+---
+
+# Recommended Search Queries
+
+Instead of:
+
+```text
+restaurants in bangkok
+```
+
+Do:
+
+```text id="4rl4x6"
+best cafes bangkok
+thai restaurants bangkok
+japanese restaurants bangkok
+italian restaurants bangkok
+fine dining bangkok
+brunch cafes bangkok
+```
+
+This improves lead quality.
+
+---
+
+# VERY IMPORTANT FILTER
+
+Ignore businesses with:
+
+* no reviews
+* under 20 reviews
+* permanently closed
+
+Best leads:
+
+```text id="j9t4gg"
+4.2+ rating
+50+ reviews
+weak/no website
+```
+
+---
+
+# Architecture Recommendation
+
+For now:
+
+```text id="8y6j75"
+Visible Chromium Browser
++
+Sequential scraping
++
+CSV export
+```
+
+NOT:
+
+* proxies
+* async concurrency
+* cloud scaling
+* rotating fingerprints
+
+You do not need that yet.
+
+---
+
+# Next Step
+
+I can now help you with:
+
+1. Full Playwright starter code
+2. Google Maps scrolling logic
+3. Extracting business URLs
+4. Extracting details
+5. Saving CSV
+6. Email/Instagram extraction
+7. Anti-block improvements
+8. Lead scoring system
+9. Website quality detection
+
+The next message can be the actual production-ready codebase step-by-step.

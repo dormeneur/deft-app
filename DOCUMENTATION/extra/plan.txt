@@ -1,0 +1,249 @@
+Create a premium modern bilingual (English + Thai) web design agency website for a brand called “Deft” owned by Aditya Bharti, a Computer Science Engineering student based in Bangkok, Thailand, specializing in fast AI-assisted website development for local businesses. The purpose of the website is to convert local Thai businesses that either have no website or an outdated one into paying clients through trust, simplicity, affordability, and strong premium visual branding. The site should feel minimal, high-value, modern, trustworthy, elegant, and conversion-focused — not flashy, not over-animated, not startup cliché, not overly corporate. Use strong visual hierarchy, whitespace, subtle depth, premium typography, smooth microinteractions, clean layouts, and refined modern SaaS-style aesthetics adapted for Thai business audiences. The entire site must support perfect bilingual switching between English and Thai with a language toggle in the navbar, defaulting to English. All text content throughout the site must switch languages correctly and naturally. 
+
+Brand details:
+Brand name: “Deft”
+Tagline: “Your business, beautifully online.”
+Founder: Aditya Bharti
+Founder background: Computer Science Engineering student specializing in AI-assisted development, fast website delivery, backend systems with Supabase, automation, and solving business problems through technology. Mention that the business started after building the website for Emporium Tailors in Sukhumvit, Bangkok. Position him as ambitious, technically skilled, modern, trustworthy, fast, and affordable — but avoid sounding amateurish even though he is a student. 
+
+Design direction:
+Use a light premium aesthetic with elegant modern editorial styling. Background should be warm off-white (#F7F6F2). Primary accent color should be jade teal (#0F766E). Secondary accent should be warm gold (#B07D1B). Text should use deep stone tones (#1C1917). Use subtle borders, glassmorphism only where tasteful, smooth shadows, premium spacing, rounded corners, elegant cards, and refined typography. Use “Cormorant Garamond” for English display headings and “Sarabun” for body text and Thai typography. The design should psychologically communicate trust, professionalism, calmness, reliability, affordability, and premium quality suitable for Thai local businesses. Avoid neon colors, dark themes, clutter, startup gradients, overused AI visuals, excessive motion, or generic templates.
+
+Build the website with React + TailwindCSS + Framer Motion. Use reusable clean component architecture. Make the site fully responsive across desktop, tablet, and mobile. Optimize for performance, accessibility, SEO, and conversion rates. Add smooth scroll behavior, subtle entrance animations, elegant hover states, animated counters, and premium microinteractions. The site should feel handcrafted and expensive despite being minimal. Use proper semantic HTML and modern responsive layouts. 
+
+Main sections required:
+
+1. Sticky Navbar
+
+* Minimal sticky translucent navbar with blur effect
+* Left side: text-based Deft logo
+* Navigation links:
+  Home
+  Services
+  How It Works
+  Pricing
+  Testimonials
+  About
+  Contact
+* Right side:
+  English ↔ Thai language toggle
+  Primary CTA button: “Book Free Call”
+* Smooth scrolling navigation
+* Navbar should shrink slightly on scroll
+
+2. Hero Section
+   This is the most important section and should instantly communicate premium simplicity and business growth.
+   Include:
+
+* Small premium badge:
+  “Professional Web Design · Bangkok”
+* Massive elegant headline:
+  “Your Business,
+  Beautifully Online.”
+* Supporting text explaining:
+  Fast modern websites for Thai businesses with affordable pricing, modern design, and monthly support.
+* Two CTA buttons:
+  “Book a Free Call”
+  “View Plans”
+* 3 elegant stats:
+  Starting at ฿2,000
+  Live in 7 Days
+  Monthly Support
+* Add subtle circular background patterns or abstract line visuals behind hero
+* Add animated floating UI mockups or premium website preview cards
+* Add trust indicators like:
+  Mobile Optimized
+  SEO Ready
+  Fast Delivery
+  Monthly Support
+
+3. Demo Video Section
+   Embed a placeholder Loom or YouTube demo video.
+   Title:
+   “See How Easy It Is”
+   Subtitle explaining how local businesses can quickly improve their online presence.
+   The video container should look premium with elegant framing and soft shadows.
+   Include a custom play button overlay and allow replacing with a future Loom link. 
+
+4. Services Section
+   Create elegant service cards for:
+
+* Business Websites
+* Restaurant Websites
+* Salon & Beauty Websites
+* Tailor & Fashion Websites
+* Booking Systems
+* E-Commerce Websites
+* Portfolio Websites
+* Landing Pages
+* Backend Systems with Supabase
+* SEO Optimization
+* Maintenance & Monthly Support
+* Website Redesigns
+
+Each card should have:
+
+* Minimal icon
+* Short explanation
+* Hover animation
+* CTA link
+
+5. “How It Works” Section
+   Elegant 3-step process timeline:
+   01 — We Find Your Business
+   02 — We Build Your Website
+   03 — You Grow Online
+   Each step should include clear modern explanations about outreach, fast development, launch, maintenance, and support. Use elegant large background step numbers and clean visual flow. 
+
+6. Pricing Section
+   Create 3 premium pricing cards.
+
+Starter Plan
+฿2,000 upfront
+฿200/month
+Features:
+
+* 3–5 pages
+* Mobile responsive
+* Contact form
+* Google Maps
+* Basic SEO
+* 1 revision
+
+Growth Plan (featured)
+฿6,000 upfront
+฿600/month
+Features:
+
+* Up to 10 pages
+* Gallery/blog
+* Supabase backend
+* Booking forms
+* Better SEO
+* Priority support
+* 2 revisions
+
+Premium Plan
+฿15,000 upfront
+฿1,500/month
+Features:
+
+* Fully custom design
+* Unlimited pages
+* Admin dashboard
+* Payment integration
+* Advanced SEO
+* Unlimited revisions
+* Dedicated support
+
+The Growth card should visually stand out as the “Most Popular” option with elevated styling. Include premium hover effects, subtle scaling, and trust-focused messaging. 
+
+7. Testimonials Section
+   Add elegant placeholder testimonials from Thai business owners. Use realistic names and businesses:
+
+* Food stall owner
+* Beauty salon owner
+* Auto repair shop owner
+  Mention improvements in customer trust, online visibility, and inquiries.
+  Design should feel luxurious and editorial. 
+
+8. Portfolio / Case Study Section
+   Feature Emporium Tailors as the first showcased project.
+   Include:
+
+* Before vs after visuals
+* Mobile responsiveness showcase
+* Fast loading score
+* Elegant project summary
+* CTA:
+  “View Case Study”
+  Create placeholders for future projects.
+
+9. About Section
+   Tell the story of Deft and Aditya Bharti.
+   Mention:
+
+* CSE student
+* AI-assisted development
+* Fast delivery
+* Affordable pricing
+* Focus on helping local Thai businesses
+* First project: Emporium Tailors
+  Use a split layout with founder card and story content.
+  Add elegant badges:
+  Fast Delivery
+  Affordable Pricing
+  Genuine Support
+
+10. Contact Section
+    This section must feel premium and highly conversion optimized.
+
+Include:
+
+* Contact form with:
+  Name
+  Email
+  Business Name
+  Message
+* Form should integrate with:
+  Resend or EmailJS
+* Success + error states
+* Anti-spam protection
+* “Book Google Meet” button
+* Integrate Google Calendar booking or Calendly
+* Display:
+  Email: [work.adityabharti@gmail.com](mailto:work.adityabharti@gmail.com)
+  Phone: +66 063 823 2303
+  Line ID: aditya_bharti
+* Add embedded Google Map for:
+  Emporium Tailors
+  535 Sukhumvit Rd, Watthana, Bangkok 10110
+* Add WhatsApp and Line quick contact buttons floating on screen
+* Add subtle trust text:
+  “No commitment required.”
+
+11. Footer
+    Dark elegant footer contrasting the light site.
+    Include:
+
+* Deft logo
+* Tagline
+* Quick navigation
+* Social links placeholders
+* Copyright
+* “Designed & built by Aditya Bharti”
+
+Additional Requirements:
+
+* Fully responsive
+* SEO optimized
+* Fast-loading
+* Use proper metadata
+* Add OpenGraph support
+* Add favicon placeholder
+* Add structured data/schema markup
+* Add sitemap readiness
+* Add lazy loading
+* Add image optimization
+* Add subtle page transitions
+* Add smooth scrolling
+* Add clean mobile menu
+* Add loading states
+* Add accessibility support
+* Add keyboard navigation
+* Add CTA buttons throughout site
+* Add elegant section dividers
+* Use real-world spacing and alignment
+* Avoid template feel completely
+* Make the site feel premium enough that local businesses trust it immediately
+* Code should be production quality and scalable
+* Organize components cleanly
+* Use reusable data-driven content architecture for bilingual support
+* Make it easy to later integrate CMS/backend features
+* Prepare the structure for future client dashboard support
+* Include placeholder assets where necessary
+* Include comments only where genuinely helpful
+* Do not use lorem ipsum anywhere
+* Ensure the Thai translations feel natural and professional
+* Overall emotional feeling:
+  calm confidence, premium simplicity, modern trust, local professionalism, affordable excellence.
