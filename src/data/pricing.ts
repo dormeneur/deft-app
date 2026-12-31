@@ -39,13 +39,13 @@ export type PricingConfig = {
 
 export const PRICING: PricingConfig = {
   en: {
-    title: "Simple, Honest Pricing",
+    title: "One fee to launch, one to keep it running.",
     subtitle:
-      "No hidden fees. No confusing contracts. Pick the plan that fits your business.",
+      "Your demo comes first and it is free. You only choose a plan once you have seen it.",
     popularBadge: "Most Popular",
     upfrontLabel: "upfront",
     monthLabel: "/ month",
-    bookDemoLabel: "Not sure which plan fits, or building more than a website? Tell us what you need on a call.",
+    bookDemoLabel: "Not sure which plan fits, or building more than a website? Book a call and we'll work it out with you.",
     bookDemoCta: "Book a Free Demo",
   },
   th: {
@@ -65,7 +65,7 @@ export const PRICING: PricingConfig = {
       stripeLink: "https://buy.stripe.com/00w4gz6xwcIC4Jv1X7b7y06",
       en: {
         name: "Online Presence",
-        tagline: "Customers can find you, trust you, and contact you.",
+        tagline: "For a business that needs to be found and contacted.",
         upfront: "฿2,000",
         monthly: "฿200",
         description:
@@ -78,7 +78,7 @@ export const PRICING: PricingConfig = {
           "Basic SEO setup",
           "1 revision round",
         ],
-        cta: "Start with a Demo",
+        cta: "Start with a demo",
       },
       th: {
         name: "Starter",
@@ -104,21 +104,21 @@ export const PRICING: PricingConfig = {
       stripeLink: "https://buy.stripe.com/cNi6oHaNM6ke0tf31bb7y08",
       en: {
         name: "Growth Engine",
-        tagline: "Your website actively generates new inquiries every week.",
+        tagline: "For a business that takes bookings and enquiries online.",
         upfront: "฿6,000",
         monthly: "฿600",
         description:
           "A full-featured website with gallery, blog, booking forms, and SEO that brings in leads while you work.",
         features: [
           "Up to 10 pages",
-          "Gallery / Blog section",
-          "Supabase backend",
-          "Booking & inquiry forms",
+          "Gallery or blog section",
+          "Database backend",
+          "Booking & enquiry forms",
           "SEO optimisation",
           "2 revision rounds",
           "Priority response",
         ],
-        cta: "Start with a Demo",
+        cta: "Start with a demo",
       },
       th: {
         name: "Growth",
@@ -144,7 +144,7 @@ export const PRICING: PricingConfig = {
       stripeLink: "https://buy.stripe.com/cNi9AT4po382a3PbxHb7y07",
       en: {
         name: "Full Transformation",
-        tagline: "A complete digital system that works while you sleep.",
+        tagline: "For a business that wants to run orders and payments through its site.",
         upfront: "฿15,000",
         monthly: "฿1,500",
         description:
@@ -158,7 +158,7 @@ export const PRICING: PricingConfig = {
           "Unlimited revisions",
           "Dedicated monthly support",
         ],
-        cta: "Start with a Demo",
+        cta: "Start with a demo",
       },
       th: {
         name: "Premium",

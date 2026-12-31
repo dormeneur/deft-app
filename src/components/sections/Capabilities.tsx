@@ -1,32 +1,27 @@
 import { CONTENT } from "@/data/content";
 import { Container, Section } from "@/components/ui/layout-wrappers";
 
-// Everything beyond websites, as ruled rows in two columns — same rule-and-
-// number language as HowItWorks, no cards or icons.
-export function Capabilities({ className }: { className?: string }) {
+// Everything we build, as one list to scan. The heading stays beside it on
+// wide screens so the list never loses its title.
+export function Capabilities() {
   const { title, sub, items } = CONTENT.en.capabilities;
 
   return (
-    <Section id="capabilities" variant="divide" className={className}>
-      <Container>
-        <h2 className="section-headline max-w-[20ch]">{title}</h2>
-        <p className="mt-4 text-[17px] text-brand-muted max-w-[36rem] leading-relaxed">{sub}</p>
+    <Section id="capabilities">
+      <Container className="grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-x-20 gap-y-12">
+        <div className="lg:sticky lg:top-28 self-start">
+          <h2 className="section-headline max-w-[14ch]">{title}</h2>
+          <p className="mt-5 text-[17px] text-brand-muted max-w-[26rem] leading-relaxed">{sub}</p>
+        </div>
 
-        <ul className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-2 md:gap-x-16">
-          {items.map((item, i) => (
-            <li key={item.title} className="flex gap-6 border-t border-brand-border py-7">
-              <span className="font-heading text-[15px] font-semibold text-brand-teal tabular-nums pt-1 w-6 shrink-0">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <h3 className="font-heading text-[22px] font-semibold text-white leading-tight tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[16px] text-brand-muted leading-relaxed max-w-[30rem]">{item.body}</p>
-              </div>
-            </li>
+        <dl className="border-b border-brand-border">
+          {items.map((item) => (
+            <div key={item.title} className="grid grid-cols-1 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-10 gap-y-1.5 border-t border-brand-border py-5 md:py-6">
+              <dt className="font-heading text-[20px] md:text-[22px] font-semibold leading-tight tracking-tight">{item.title}</dt>
+              <dd className="text-[16px] text-brand-muted leading-relaxed">{item.body}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </Container>
     </Section>
   );

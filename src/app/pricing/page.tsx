@@ -1,8 +1,11 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Pricing } from "@/components/sections/Pricing";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+import { BookingBand } from "@/components/sections/FinalCTA";
 import { FloatingContact } from "@/components/ui/FloatingContact";
+import { FAQ } from "@/components/sections/FAQ";
+import { PageHeader } from "@/components/ui/layout-wrappers";
+import { PRICING } from "@/data/pricing";
 
 export const metadata = {
   title: "Pricing",
@@ -13,8 +16,10 @@ export default function PricingPage() {
   return (
     <main className="flex-1 flex flex-col">
       <Navbar />
-      <Pricing headingAs="h1" className="pt-32 pb-20 md:pt-40 md:pb-28" />
-      <FinalCTA />
+      <PageHeader title={PRICING.en.title}>{PRICING.en.subtitle}</PageHeader>
+      <Pricing heading={false} />
+      <FAQ />
+      <BookingBand />
       <Footer />
       <FloatingContact />
     </main>

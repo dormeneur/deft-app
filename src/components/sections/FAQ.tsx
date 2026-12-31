@@ -1,5 +1,3 @@
-"use client";
-
 import { Container, Section } from "@/components/ui/layout-wrappers";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -15,9 +13,9 @@ const FAQS = [
 
 export function FAQ() {
     return (
-        <Section id="faq" variant="divide">
+        <Section id="faq" tone="paper" rule>
             <Container>
-                <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-16">
+                <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] gap-x-20 gap-y-10">
                     <h2 className="section-headline">Questions, answered.</h2>
 
                     <Accordion defaultValue={[0]} className="border-t border-brand-border">
@@ -25,7 +23,7 @@ export function FAQ() {
                             <AccordionItem key={item.q} value={idx}>
                                 <AccordionTrigger>{item.q}</AccordionTrigger>
                                 <AccordionContent>
-                                    <p className="text-[16px] text-brand-muted leading-relaxed max-w-[40rem]">
+                                    <p className="text-[17px] text-brand-muted leading-relaxed max-w-[40rem]">
                                         {item.a}
                                     </p>
                                 </AccordionContent>

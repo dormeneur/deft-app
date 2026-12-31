@@ -37,7 +37,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/trigger flex flex-1 items-center justify-between gap-6 py-6 text-left text-[17px] md:text-[19px] font-semibold text-white transition-colors hover:text-brand-teal",
+          "group/trigger flex flex-1 items-center justify-between gap-6 py-6 text-left text-[17px] md:text-[19px] font-semibold cursor-pointer transition-colors hover:text-brand-accent",
           className
         )}
         {...props}
@@ -45,7 +45,7 @@ function AccordionTrigger({
         {children}
         <Plus
           aria-hidden="true"
-          className="size-5 shrink-0 text-brand-subtle transition-transform duration-300 ease-out group-aria-expanded/trigger:rotate-45 group-aria-expanded/trigger:text-brand-teal"
+          className="size-5 shrink-0 text-brand-muted transition-transform duration-300 ease-out group-aria-expanded/trigger:rotate-45 group-aria-expanded/trigger:text-brand-accent"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
-import { LanguageProvider } from "@/context/LanguageContext";
+import { SITE_URL } from "@/lib/site";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Toaster } from "sonner";
 import Script from "next/script";
@@ -20,29 +20,20 @@ const sans = Instrument_Sans({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#0A110D",
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | Deft",
     default: "Deft | Web design studio in Bangkok",
   },
   description: "Deft is a small Bangkok studio that builds websites, business software, AI features and automations. You see a working demo of your site before you pay anything.",
   keywords: ["web design bangkok", "website agency thailand", "local business websites", "react development", "custom websites bangkok"],
-  openGraph: {
-    title: "Deft | Web design studio in Bangkok",
-    description: "See a working demo of your new website before you pay anything.",
-    url: "https://deft-websites.vercel.app",
-    siteName: "Deft",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Deft | Web design studio in Bangkok",
-    description: "See a working demo of your new website before you pay anything.",
-  },
+  // No title, description or url here: each page then shares as itself
+  openGraph: { siteName: "Deft", locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -54,9 +45,9 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     "name": "Deft Web Design",
-    "image": "https://deft.agency/og-image.jpg",
-    "url": "https://deft.agency",
-    "telephone": "+660638232303",
+    "image": `${SITE_URL}/opengraph-image.png`,
+    "url": SITE_URL,
+    "telephone": "+66638232303",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "535 Sukhumvit Rd, Watthana",
@@ -84,12 +75,8 @@ export default function RootLayout({
       className={`${display.variable} ${sans.variable} h-full`}
     >
       <body className="min-h-full flex flex-col font-sans">
-        <LanguageProvider>
           <SmoothScroll>{children}</SmoothScroll>
-          <Toaster position="bottom-center" toastOptions={{
-            className: 'bg-brand-surface border-brand-border text-brand-text font-sans'
-          }} />
-        </LanguageProvider>
+          <Toaster theme="dark" position="bottom-center" />
         <Script id="schema-local-business" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
         {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
       </body>

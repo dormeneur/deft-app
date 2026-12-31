@@ -1,8 +1,10 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Portfolio } from "@/components/sections/Portfolio";
-import { FinalCTA } from "@/components/sections/FinalCTA";
+import { BookingBand } from "@/components/sections/FinalCTA";
 import { FloatingContact } from "@/components/ui/FloatingContact";
+import { PageHeader } from "@/components/ui/layout-wrappers";
+import { CONTENT } from "@/data/content";
 
 export const metadata = {
   title: "Work",
@@ -13,8 +15,9 @@ export default function WorkPage() {
   return (
     <main className="flex-1 flex flex-col">
       <Navbar />
-      <Portfolio className="pt-32 pb-20 md:pt-40 md:pb-28" />
-      <FinalCTA />
+      <PageHeader title={CONTENT.en.portfolio.title}>{CONTENT.en.portfolio.sub}</PageHeader>
+      <Portfolio />
+      <BookingBand />
       <Footer />
       <FloatingContact />
     </main>
