@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Cal, { getCalApi } from "@calcom/embed-react";
+import { useSketch } from "@/components/sketch/store";
 import { track } from "@/lib/tracking";
 
 const NAMESPACE = "project-discussion";
@@ -13,6 +14,9 @@ const SLOW_AFTER_MS = 10_000;
 // lets "book a call" scroll here before the calendar exists.
 export function BookingCalendar() {
   const ref = useRef<HTMLDivElement>(null);
+  const { name, kind } = useSketch();
+  // Carried over from the hero sketch, so nobody has to type it twice
+  const notes = name.trim() ? `Business: ${name.trim()} (${kind})` : "";
   const [near, setNear] = useState(false);
   const [state, setState] = useState<"loading" | "ready" | "slow">("loading");
 
@@ -62,10 +66,11 @@ export function BookingCalendar() {
         ) : null}
         {near ? (
           <Cal
+            key={notes}
             namespace={NAMESPACE}
             calLink={LINK}
             style={{ width: "100%", minHeight: "600px", overflow: "auto" }}
-            config={{ layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark" }}
+            config={{ layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark", ...(notes && { notes }) }}
           />
         ) : null}
       </div>

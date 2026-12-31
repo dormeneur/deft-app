@@ -27,6 +27,7 @@ export type PricingLabels = {
   popularBadge: string;
   upfrontLabel: string;
   monthLabel: string;
+  promises: { title: string; body: string }[];
   bookDemoLabel: string;
   bookDemoCta: string;
 };
@@ -45,6 +46,10 @@ export const PRICING: PricingConfig = {
     popularBadge: "Most Popular",
     upfrontLabel: "upfront",
     monthLabel: "/ month",
+    promises: [
+      { title: "Don't like it? We redo it.", body: "Ask for any change, as many times as you need. It's all covered by the monthly fee, along with maintenance and keeping your site up and running." },
+      { title: "Have a domain? Hand it over.", body: "Tell us your domains and we manage them for you: setup, renewals and SEO. No registrar dashboards for you to learn." },
+    ],
     bookDemoLabel: "Not sure which plan fits, or building more than a website? Book a call and we'll work it out with you.",
     bookDemoCta: "Book a Free Demo",
   },
@@ -55,6 +60,7 @@ export const PRICING: PricingConfig = {
     popularBadge: "ยอดนิยม",
     upfrontLabel: "ค่าเริ่มต้น",
     monthLabel: "/ เดือน",
+    promises: [],
     bookDemoLabel: "ยังไม่แน่ใจว่าแพ็กเกจไหนเหมาะกับคุณ? ดู demo เว็บไซต์ของคุณก่อน — ฟรี",
     bookDemoCta: "จอง Demo ฟรี",
   },
@@ -76,7 +82,7 @@ export const PRICING: PricingConfig = {
           "Contact form",
           "Google Maps embed",
           "Basic SEO setup",
-          "1 revision round",
+          "Unlimited changes",
         ],
         cta: "Start with a demo",
       },
@@ -115,7 +121,7 @@ export const PRICING: PricingConfig = {
           "Database backend",
           "Booking & enquiry forms",
           "SEO optimisation",
-          "2 revision rounds",
+          "Unlimited changes",
           "Priority response",
         ],
         cta: "Start with a demo",
@@ -155,7 +161,7 @@ export const PRICING: PricingConfig = {
           "Admin dashboard",
           "Payment integration",
           "Advanced SEO",
-          "Unlimited revisions",
+          "Unlimited changes",
           "Dedicated monthly support",
         ],
         cta: "Start with a demo",

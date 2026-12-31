@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Container } from "@/components/ui/layout-wrappers";
 
-// The ad, shown as a framed 16:9 player right under the hero. It plays only
+// The ad, a 16:9 player that opens up to the full page width as it arrives.
+// It plays only
 // while on screen, never under reduced motion, and has a real pause control
 // (an autoplaying loop longer than 5s needs one). If the file never loads the
 // frame still reads as intentional: the poster frame shows, and behind it the
@@ -17,6 +19,10 @@ export function Film() {
   const ref = useRef<HTMLVideoElement>(null);
   const heldByUser = useRef(false);
   const [playing, setPlaying] = useState(false);
+  const frame = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: frame, offset: ["start end", "center center"] });
+  const scale = useTransform(scrollYProgress, [0, 1], [0.62, 1]);
 
   useEffect(() => {
     const v = ref.current;
@@ -41,9 +47,9 @@ export function Film() {
   };
 
   return (
-    <section id="film" aria-label="Deft in 45 seconds" className="tone-ink pb-16 md:pb-24">
-      <Container>
-        <div className="relative isolate aspect-video overflow-hidden rounded-lg border border-brand-border bg-brand-surface">
+    <section id="film" aria-label="Deft in 45 seconds" className="tone-ink overflow-x-clip pt-16 md:pt-28">
+      <div ref={frame} className="md:px-4">
+        <motion.div style={reduce ? undefined : { scale }} className="relative isolate mx-auto aspect-video max-h-[calc(100svh-5rem)] max-w-full overflow-hidden bg-black md:rounded-lg">
           <span
             aria-hidden="true"
             className="absolute inset-0 -z-10 flex items-center justify-center font-heading text-[clamp(3rem,10vw,7rem)] font-semibold tracking-tight text-brand-text/10"
@@ -75,8 +81,9 @@ export function Film() {
           >
             {playing ? <Pause className="size-4" /> : <Play className="size-4 translate-x-px" />}
           </button>
-        </div>
-
+        </motion.div>
+      </div>
+      <Container>
         <p className="mt-4 text-[15px] text-brand-muted">
           Deft in 45 seconds: a question, an answer, and the site it becomes.
         </p>

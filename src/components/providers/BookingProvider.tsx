@@ -31,7 +31,11 @@ export function useBooking() {
         // Lenis owns the scroll position when it is running; a native smooth
         // scroll would fight it. It honours the calendar's
         // scroll-mt-24 itself, so no offset here.
-        if (lenis) lenis.scrollTo(calendar);
+        // It also fixes its target when it starts, so if a late font or image
+        // changes the page height on the way, land again on the real position.
+        if (lenis) {
+          lenis.scrollTo(calendar, { onComplete: () => lenis.scrollTo(calendar) });
+        }
         else calendar.scrollIntoView({ block: "start" });
         return;
       }

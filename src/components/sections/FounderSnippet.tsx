@@ -17,7 +17,7 @@ export function FounderSnippet({ headingAs: Heading = "h2" }: { headingAs?: "h1"
           width={720}
           height={813}
           priority={isPage}
-          className="w-full max-w-[260px] lg:max-w-[400px] h-auto rounded-lg"
+          className="w-full max-w-[260px] lg:max-w-[400px] h-auto rounded-lg reveal"
         />
 
         <div className="max-w-[40rem]">

@@ -8,7 +8,7 @@ import { FounderSnippet } from "@/components/sections/FounderSnippet";
 import { Pricing } from "@/components/sections/Pricing";
 import { FAQ } from "@/components/sections/FAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
-import { WorkShowcase } from "@/components/sections/Portfolio";
+import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { FloatingContact } from "@/components/ui/FloatingContact";
 
 export default function Home() {
@@ -16,9 +16,9 @@ export default function Home() {
     <main className="flex-1 flex flex-col">
       <Navbar />
       <Hero />
-      <Film />
       <WorkShowcase />
       <HowItWorks />
+      <Film />
       <Capabilities />
       <Pricing />
       <FounderSnippet />

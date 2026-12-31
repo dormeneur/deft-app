@@ -7,7 +7,7 @@ import { CONTENT } from "@/data/content";
 
 type Project = (typeof CONTENT.en.portfolio.projects)[number];
 
-const { title, projects: PROJECTS } = CONTENT.en.portfolio;
+const { projects: PROJECTS } = CONTENT.en.portfolio;
 
 // The screenshots differ slightly in shape. They are fitted, not cropped, so no
 // client's headline loses a letter; the black behind matches their own ground.
@@ -52,49 +52,13 @@ function Facts({ project, as: Heading = "h3", large }: { project: Project; as?: 
   );
 }
 
-// Home: the local client leads, because that is who the page is talking to.
-export function WorkShowcase() {
-  const [lead, ...rest] = ["emporium-tailors", "jms", "vhelp"].map((id) => PROJECTS.find((p) => p.id === id)!);
-
-  return (
-    <Section id="work" tone="paper">
-      <Container>
-        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-10 md:mb-14">
-          <h2 className="section-headline">{title}</h2>
-          <Link href="/work" className="link inline-flex min-h-11 items-center text-[16px] font-semibold">See all work</Link>
-        </div>
-
-        <article className="grid grid-cols-1 lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)] gap-x-10 gap-y-6 lg:items-end">
-          <Shot project={lead} />
-          <div>
-            <Facts project={lead} large />
-            <p className="mt-4 text-[17px] text-brand-muted leading-relaxed">{lead.desc}</p>
-            <div className="mt-3"><ProjectLink project={lead} /></div>
-          </div>
-        </article>
-
-        <div className="mt-14 md:mt-20 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14">
-          {rest.map((project) => (
-            <article key={project.id}>
-              <Shot project={project} className="mb-6" />
-              <Facts project={project} />
-              <p className="mt-3 text-[17px] text-brand-muted leading-relaxed max-w-[34rem]">{project.desc}</p>
-              <div className="mt-2"><ProjectLink project={project} /></div>
-            </article>
-          ))}
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
 // /work: every project with both screenshots on show.
 export function Portfolio() {
   return (
     <Section id="portfolio" tone="paper" className="py-14 md:py-20">
       <Container className="space-y-20 md:space-y-28">
         {PROJECTS.map((project, i) => (
-          <article key={project.id}>
+          <article key={project.id} className="reveal">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-4 mb-8">
               <div><Facts project={project} as="h2" large /></div>
               <div>

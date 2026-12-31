@@ -35,7 +35,7 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
 
         {/* Subgrid keeps price, button and features level across the plans
             however long each description runs. */}
-        <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-[auto_auto_auto_1fr] overflow-hidden rounded-lg border border-brand-border bg-brand-surface">
+        <div className="reveal grid grid-cols-1 md:grid-cols-3 md:grid-rows-[auto_auto_auto_1fr] overflow-hidden rounded-lg border border-brand-border bg-brand-surface">
           {PRICING.plans.map((plan) => {
             const p = plan.en;
             return (
@@ -69,7 +69,16 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
           })}
         </div>
 
-        <p className="mt-8 text-[17px] text-brand-muted max-w-[44rem] leading-relaxed">{labels.bookDemoLabel}</p>
+        <dl className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8">
+          {labels.promises.map((p) => (
+            <div key={p.title}>
+              <dt className="font-heading text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold leading-[1.1] tracking-tight">{p.title}</dt>
+              <dd className="mt-3 text-[17px] text-brand-muted leading-relaxed max-w-[34rem]">{p.body}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p className="mt-10 border-t border-brand-border pt-6 text-[17px] text-brand-muted max-w-[44rem] leading-relaxed">{labels.bookDemoLabel}</p>
       </Container>
     </Section>
   );

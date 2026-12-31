@@ -7,10 +7,12 @@ export const CONTENT = {
     },
     // Home-page "Beyond websites" rows (Capabilities). One row per kind of build.
     capabilities: {
+      statement: "A customer messages at midnight. The site answers, takes the booking, writes the job card and sends the invoice. You read about it over breakfast.",
       title: "Websites are where most clients start.",
       sub: "We also build the software behind them: business tools, AI, data and the automations that join it all up.",
       items: [
         { title: "Websites & online shops", body: "Landing pages, local business sites, booking and e-commerce. Redesigns and speed fixes too, if you already have a site." },
+        { title: "Domains & SEO", body: "Tell us your domain and we take it from there: setup, renewals, and the SEO work that helps people find you on Google." },
         { title: "Custom software", body: "Business tools shipped in short sprints. You use working software early and steer it as it grows, instead of signing off a spec and waiting." },
         { title: "AI features", body: "Assistants that answer from your own data: stock, bookings, policies. When an off-the-shelf model is not good enough, we train one on your data." },
         { title: "Web scraping & data", body: "Prices, listings or records pulled from the web into a clean sheet or database, on a schedule, without copy and paste." },
@@ -22,12 +24,13 @@ export const CONTENT = {
     },
     how: {
       title: "You see the work before you spend anything.",
-      sub: "Three steps, and what each one costs you.",
+      sub: "Four steps, and what each one costs you.",
       payLabel: "You pay",
       steps: [
         { title: "Tell us about your business", body: "Book a call or send a message with what you need. It takes a couple of minutes and commits you to nothing.", pay: "฿0", payNote: "" },
         { title: "We build your demo", body: "We design and build a working homepage for your business, then walk you through it on a call.", pay: "฿0", payNote: "" },
         { title: "Live within 7 days", body: "If you like it, we build the rest and launch within a week. If you don't, you walk away owing nothing.", pay: "฿2,000", payNote: "and up, if you say yes" },
+        { title: "Change anything, any time", body: "Don't like something? Tell us and we redo it, as many times as you ask. The monthly fee covers every change, plus maintenance and keeping your site up and running.", pay: "฿200", payNote: "a month and up, redos included" },
       ],
     },
     portfolio: {

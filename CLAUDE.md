@@ -49,9 +49,18 @@ line and unmeasured case-study stats ("3x inquiries", "99/100 Lighthouse"). All 
 add reviews, ratings, client counts or result metrics unless the user supplies them as real. Proof on
 this site is the work itself and the founder.
 
-Home page order: `Hero` → `Film` → `WorkShowcase` → `HowItWorks` → `Capabilities` → `Pricing` →
+Home page order: `Hero` → `WorkShowcase` → `HowItWorks` → `Film` → `Capabilities` → `Pricing` →
 `FounderSnippet` → `FAQ` → `FinalCTA`. Inner pages open with `PageHeader` (the `h1`), except `/about`,
 which uses `FounderSnippet headingAs="h1"`.
+
+**The hero sketch** (`components/sketch/`) is the site's signature: type a business name and a themed site
+is painted on a laptop and a phone. `SketchSite` is sized only in `cqw`, artwork is SVG in `art.tsx`, and
+`store.ts` carries the name to `FinalCTA`, `BookingBand` and the Cal.com notes. Laptop copy starts at
+15cqw because the phone overlaps that corner; the full name must stay visible at every width.
+
+**The offer:** free demo, then a launch fee and a monthly fee. The monthly fee covers unlimited changes,
+maintenance and keeping the site running, on every plan, so never list "revision rounds". Domain
+management (setup, renewals, SEO) is also offered; the site does not say whether registrar fees are included.
 
 Brand and founder facts (used across `FounderSnippet` / `About` / `SocialLinks`): Aditya Bharti,
 CS at VIT Chennai, Thai national raised in India, Bangkok-based. GitHub `dormeneur`, Instagram
@@ -59,8 +68,8 @@ CS at VIT Chennai, Thai national raised in India, Bangkok-based. GitHub `dormene
 copy to these — the founder card previously shipped invented metrics and they were removed.
 
 Adding a portfolio project means adding an entry to `CONTENT.en.portfolio.projects`; it appears on
-`/work` (`Portfolio`, one ruled row per project) automatically. The home-page `WorkShowcase` picks
-three by id. Each project has two `images` (`{ src, alt }`): home shows the first, `/work` shows both. Screenshots
+`/work` (`Portfolio`, one ruled row per project) automatically. The home-page `WorkShowcase`
+picks three by id, each a full-screen panel with its own colours that pins while the next slides over. Each project has two `images` (`{ src, alt }`): both pages show both. Screenshots
 live in `public/portfolio/<name>-1.webp` / `-2.webp`, ~1600px wide (sources in the git-ignored `assets/`) — the export has no image
 optimizer, so resize before committing (`sharp` is in `node_modules`).
 
@@ -118,7 +127,8 @@ Instrument Sans for everything else. Corners are `rounded-lg` at most, except bu
 No eyebrow labels above headings, no glows.
 
 Buttons are `.btn-primary` / `.btn-outline` (plus `.btn-sm`); text links are `.link`, underlined at rest.
-Motion is limited to `.rise` (hero entrance, once) and colour changes on hover. Nothing may be readable
+Motion: `.rise` (hero entrance), `.reveal` (CSS scroll timeline), `LitText`, the work panels, the film scale-up
+and the hero sketch. Add to one of these before inventing another. Nothing may be readable
 only on hover. Wrap hover rules in `@media (hover: hover)` and respect `prefers-reduced-motion`.
 
 UI primitives come from shadcn (Base UI flavour, `components.json`): `ui/accordion` drives the FAQ,
