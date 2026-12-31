@@ -1,132 +1,85 @@
 "use client";
 
-import React, { useEffect, Suspense } from "react";
+import { useEffect, Suspense } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Container, Section } from "@/components/ui/layout-wrappers";
-import { Button } from "@/components/ui/button";
 import { Check } from "lucide-react";
-import { motion } from "framer-motion";
-import { cn } from "@/lib/utils";
 import { PRICING } from "@/data/pricing";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { useBooking } from "@/components/providers/BookingProvider";
+import { track } from "@/lib/tracking";
 
 function PaymentSuccessToast() {
   const searchParams = useSearchParams();
-  
   useEffect(() => {
     if (searchParams.get("status") === "success") {
-      toast.success("Payment received! We'll be in touch within 24 hours. 🎉");
+      toast.success("Payment received. We'll be in touch within 24 hours.");
       window.history.replaceState({}, "", "/pricing");
     }
   }, [searchParams]);
-
   return null;
 }
 
-export function Pricing({ className }: { className?: string }) {
+// Three plans side by side on one ruled row, and a single CTA underneath —
+// the decision is "talk to us", not "pick a tier and check out".
+export function Pricing({ className, headingAs: Heading = "h2" }: { className?: string; headingAs?: "h1" | "h2" }) {
   const { lang } = useLanguage();
+  const { openBooking } = useBooking();
   const labels = PRICING[lang];
 
+  const handleCTA = () => {
+    track.ctaClick("pricing_book_demo", "pricing");
+    openBooking("pricing");
+  };
+
   return (
-    <Section id="pricing" bg="muted" className={className}>
-      <Suspense fallback={null}>
-        <PaymentSuccessToast />
-      </Suspense>
+    <Section id="pricing" variant={Heading === "h1" ? "base" : "divide"} className={className}>
+      <Suspense fallback={null}><PaymentSuccessToast /></Suspense>
       <Container>
-        <div className="text-center mb-20">
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-heading font-medium text-brand-text mb-4"
-          >
-            {labels.title}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-[17px] text-brand-muted max-w-[600px] mx-auto"
-          >
-            {labels.subtitle}
-          </motion.p>
-        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 items-stretch">
-          {PRICING.plans.map((plan, idx) => {
+        <Heading className={Heading === "h1" ? "display-headline" : "section-headline"}>Pricing</Heading>
+        <p className="mt-4 text-[17px] text-brand-muted max-w-[34rem] leading-relaxed">{labels.subtitle}</p>
+
+        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 border-t border-brand-border">
+          {PRICING.plans.map((plan) => {
             const p = plan[lang];
-            const isFeatured = plan.featured;
             return (
-              <motion.div
+              <div
                 key={plan.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.15, duration: 0.6 }}
-                className={cn(
-                  "relative flex flex-col h-full rounded-3xl p-8 md:p-10 border transition-all duration-300",
-                  isFeatured
-                    ? "bg-brand-teal text-white border-transparent shadow-2xl shadow-brand-teal/20 md:scale-105 z-10"
-                    : "bg-white text-brand-text border-brand-border/80 hover:border-brand-teal/30 hover:shadow-xl"
-                )}
+                className="py-9 md:py-10 md:px-8 md:first:pl-0 md:last:pr-0 border-b border-brand-border md:border-b-0 md:border-l md:first:border-l-0"
               >
-                {isFeatured && (
-                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-gold text-white text-[13px] font-bold tracking-wide py-1.5 px-4 rounded-full flex items-center gap-1.5 shadow-lg shadow-brand-gold/20">
-                    <span>★</span> {labels.popularBadge}
-                  </div>
-                )}
+                <h3 className="font-heading text-[22px] font-semibold text-white tracking-tight">{p.name}</h3>
+                <p className="mt-2 text-[15px] text-brand-muted leading-relaxed md:min-h-[3rem]">{p.tagline}</p>
 
-                <h3 className="text-2xl font-bold font-sans mb-1">{p.name}</h3>
-                <p className={cn("text-[14px] mb-8", isFeatured ? "text-white/70" : "text-brand-muted")}>
-                  {p.tagline}
-                </p>
-
-                <div className="flex items-baseline gap-2 mb-2">
-                  <span className="text-4xl md:text-[44px] font-bold font-sans tracking-tight leading-none">
+                <p className="mt-7 flex items-baseline gap-2">
+                  <span className="font-heading text-[44px] font-semibold text-white leading-none tracking-tight tabular-nums">
                     {p.upfront}
                   </span>
-                  <span className={cn("text-[14px] font-medium", isFeatured ? "text-white/60" : "text-brand-muted")}>
-                    {labels.upfrontLabel}
-                  </span>
-                </div>
-                <div className={cn("text-[16px] font-medium mb-6", isFeatured ? "text-white/80" : "text-brand-text")}>
-                  {p.monthly}{" "}
-                  <span className={cn("text-[14px]", isFeatured ? "text-white/60" : "text-brand-muted")}>
-                    {labels.monthLabel}
-                  </span>
-                </div>
-
-                <p className={cn("text-[15px] leading-relaxed pb-8 border-b", isFeatured ? "text-white/80 border-white/15" : "text-brand-muted border-brand-border")}>
-                  {p.description}
+                  <span className="text-[14px] text-brand-subtle">{labels.upfrontLabel}</span>
+                </p>
+                <p className="mt-2 text-[15px] text-brand-muted tabular-nums">
+                  then {p.monthly} {labels.monthLabel}
                 </p>
 
-                <ul className="py-8 space-y-4">
-                  {p.features.map((feat, fIdx) => (
-                    <li key={fIdx} className="flex items-start gap-3">
-                      <Check className={cn("w-5 h-5 shrink-0 mt-0.5", isFeatured ? "text-brand-gold-faint" : "text-brand-teal")} />
-                      <span className={cn("text-[15px]", isFeatured ? "text-white/95" : "text-brand-text")}>{feat}</span>
+                <ul className="mt-8 space-y-3">
+                  {p.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-3 text-[15px] text-brand-muted">
+                      <Check className="w-4 h-4 text-brand-teal shrink-0 mt-[3px]" aria-hidden="true" />
+                      {feat}
                     </li>
                   ))}
                 </ul>
-
-                <a
-                  href={plan.stripeLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    "inline-flex items-center justify-center shrink-0 w-full mt-auto h-14 text-base font-semibold rounded-xl transition-all outline-none focus-visible:ring-3 disabled:pointer-events-none disabled:opacity-50",
-                    isFeatured
-                      ? "bg-brand-gold hover:bg-brand-gold/90 text-white focus-visible:ring-brand-gold/50"
-                      : "bg-brand-teal hover:bg-brand-teal-dark text-white focus-visible:ring-brand-teal/50"
-                  )}
-                >
-                  {p.cta}
-                </a>
-              </motion.div>
+              </div>
             );
           })}
+        </div>
+
+        <div className="md:border-t border-brand-border pt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <p className="text-[17px] text-white max-w-[34rem]">{labels.bookDemoLabel}</p>
+          <button onClick={handleCTA} className="btn-wipe btn-primary shrink-0 self-start">
+            Book an intro call
+          </button>
         </div>
       </Container>
     </Section>

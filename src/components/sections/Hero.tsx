@@ -1,98 +1,81 @@
 "use client";
 
-import React from "react";
-import { useLanguage } from "@/context/LanguageContext";
-import { Container, Section } from "@/components/ui/layout-wrappers";
-import { Button } from "@/components/ui/button";
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
+import Link from "next/link";
 import { useBooking } from "@/components/providers/BookingProvider";
+import { track } from "@/lib/tracking";
+import { Container } from "@/components/ui/layout-wrappers";
 
+const step = (i: number) => ({ "--i": i }) as CSSProperties;
+
+// Headline on the left, pitch and action on the right, sitting on the
+// headline's baseline. The hero is kept short on purpose: the film (<Film />)
+// is the visual and starts inside the first screen.
 export function Hero() {
-  const { t, isEn } = useLanguage();
   const { openBooking } = useBooking();
 
   return (
-    <Section id="hero" bg="muted" className="pt-32 pb-20 md:pt-48 md:pb-32 flex items-center text-center">
-      {/* Abstract Background Shapes */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full border border-brand-teal-faint/60 opacity-30" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[550px] rounded-full border border-brand-teal-faint/80 opacity-40" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] h-[350px] rounded-full border border-brand-teal/20 opacity-50" />
-      </div>
+    <section id="hero" className="bg-black pt-16">
+      <Container className="pt-12 pb-10 md:pt-16 md:pb-14">
+        <h1 className="display-headline rise" style={step(0)}>
+          See your new website <br className="hidden md:block" />before you pay for it.
+        </h1>
 
-      <Container className="relative z-10 flex flex-col items-center">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 bg-brand-teal-faint text-brand-teal-dark px-4 py-1.5 rounded-full text-[13px] font-semibold mb-8"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-teal inline-block" />
-          {t.hero.badge}
-        </motion.div>
+        {/* Pitch left, action right, level with each other under the headline. */}
+        <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-7 lg:items-center">
+          <p className="rise lg:col-span-7 max-w-[36rem] text-[17px] md:text-[19px] text-brand-muted leading-relaxed text-pretty" style={step(1)}>
+            Deft is a small Bangkok studio. We design and build a working
+            demo of your site first. Like it, and it goes live within a
+            week. If not, you owe nothing.
+          </p>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="w-10 h-1 bg-brand-gold rounded-full mb-6"
-        />
+          <div className="rise lg:col-span-5 lg:justify-self-end flex flex-col sm:flex-row sm:items-center gap-y-2" style={step(2)}>
+            <button
+              onClick={() => { track.ctaClick("hero_book_demo", "hero"); openBooking("hero"); }}
+              className="btn-wipe btn-primary"
+            >
+              Book an intro call
+            </button>
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="text-5xl md:text-7xl lg:text-[80px] font-heading font-medium tracking-tight text-brand-text leading-[1.1] mb-2"
-        >
-          {t.hero.line1}
-          <br />
-          <span className="text-brand-teal font-semibold">{t.hero.line2}</span>
-        </motion.h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-          className="text-[17px] md:text-[19px] text-brand-muted max-w-[600px] mt-6 mb-10 leading-relaxed"
-        >
-          {t.hero.sub}
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-          className="flex flex-wrap justify-center gap-4 mb-16"
-        >
-          <Button
-            onClick={openBooking}
-            className="bg-brand-teal hover:bg-brand-teal-dark text-white font-medium h-14 px-8 text-base rounded-xl shadow-lg shadow-brand-teal/20 transition-all hover:-translate-y-0.5"
-          >
-            {t.hero.cta1}
-          </Button>
-          <Button
-            onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}
-            variant="outline"
-            className="border-2 border-brand-teal text-brand-teal hover:bg-brand-teal/5 font-medium h-14 px-8 text-base rounded-xl transition-all hover:-translate-y-0.5 bg-transparent"
-          >
-            {t.hero.cta2}
-          </Button>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
-          className="flex justify-center gap-8 md:gap-16 flex-wrap"
-        >
-          {t.hero.stats.map((stat, idx) => (
-            <div key={idx} className="flex flex-col items-center">
-              <div className="text-3xl md:text-[34px] font-bold text-brand-teal font-sans mb-1">{stat.val}</div>
-              <div className="text-[14px] text-brand-muted font-medium">{stat.label}</div>
-            </div>
-          ))}
-        </motion.div>
+              {/* From sm up this is an outlined "nose" that cups the capsule's
+                  round end and closes in a blunt rounded front. Green is kept
+                  for the primary capsule; this one only floods green on
+                  hover. The path is drawn for a 130×56 box: the left edge is
+                  an arc concentric with the capsule end (radius 28 + 12 gap)
+                  with softened corners; the top and bottom run flat to x=50,
+                  then the front is a true half-ellipse. On phones the buttons
+                  stack, so it falls back to a plain text link. */}
+              <Link
+                href="/pricing"
+                className="group/pricing nose-nudge relative inline-flex items-center justify-center py-3 text-[16px] font-semibold text-white sm:text-brand-teal sm:justify-start sm:h-14 sm:w-[130px] sm:py-0 sm:pl-[24px] transition-colors duration-300 sm:hover:text-black"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 130 56"
+                  className="hidden sm:block absolute inset-0 h-full w-full overflow-visible"
+                >
+                  {/* SVG strokes straddle the edge, which made the outlined
+                      shape taller than the capsule. Clipping the path to
+                      itself keeps only the inner half, so strokeWidth 6
+                      shows as a 3px outline and the silhouette stays
+                      exactly 56 high. */}
+                  <defs>
+                    <clipPath id="pricing-nose">
+                      <path d="M5.41 6 Q0.57 0 9 0 H50 C94.2 0 130 12.5 130 28 C130 43.5 94.2 56 50 56 H9 Q0.57 56 5.41 50 A40 40 0 0 0 5.41 6 Z" />
+                    </clipPath>
+                  </defs>
+                  <path
+                    d="M5.41 6 Q0.57 0 9 0 H50 C94.2 0 130 12.5 130 28 C130 43.5 94.2 56 50 56 H9 Q0.57 56 5.41 50 A40 40 0 0 0 5.41 6 Z"
+                    strokeWidth="6"
+                    clipPath="url(#pricing-nose)"
+                    className="fill-transparent stroke-brand-teal transition-[fill] duration-300 ease-out group-hover/pricing:fill-brand-teal"
+                  />
+                </svg>
+                <span className="relative">See pricing</span>
+              </Link>
+          </div>
+        </div>
       </Container>
-    </Section>
+    </section>
   );
 }
