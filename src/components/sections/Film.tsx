@@ -58,13 +58,13 @@ export function Film() {
             loop
             playsInline
             preload="metadata"
-            poster="/hero-poster.webp"
+            poster="/film-poster.webp"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             aria-label="A 45-second film: questions about a business turn into live websites, software, AI features and automations."
           >
-            <source src="/hero-720.mp4" type="video/mp4" media="(max-width: 767px)" />
-            <source src="/hero-1080.mp4" type="video/mp4" />
+            <source src="/film-720.mp4" type="video/mp4" media="(max-width: 767px)" />
+            <source src="/film-1080.mp4" type="video/mp4" />
           </video>
 
           <button
