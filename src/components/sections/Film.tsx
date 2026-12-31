@@ -82,7 +82,7 @@ export function Film() {
         </div>
 
         <p className="mt-4 text-[15px] text-brand-muted">
-          Deft in 45 seconds. Every site and system in the film is one we built.
+          Deft in 45 seconds: a question, an answer, and the site it becomes.
         </p>
       </Container>
     </section>
