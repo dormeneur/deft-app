@@ -12,6 +12,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import emailjs from "@emailjs/browser";
 import { toast } from "sonner";
+import { useSketch } from "@/components/sketch/store";
 import { track } from "@/lib/tracking";
 import { EMAIL, PHONE, PHONE_HREF } from "@/lib/site";
 
@@ -36,6 +37,7 @@ export function Contact() {
   const t = CONTENT.en;
   const [isSending, setIsSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const business = useSketch().name.trim();
 
   const {
     register,
@@ -47,6 +49,17 @@ export function Contact() {
   const onSubmit = async (data: FormValues) => {
     setIsSending(true);
     setSent(false);
+    // Copy to Deft Desk, the private lead list. Best-effort: email below is
+    // what counts as delivered, so a failure here is only logged.
+    const desk = process.env.NEXT_PUBLIC_DESK_URL;
+    if (desk) {
+      fetch(`${desk}/in/form`, {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: data.name, email: data.email, message: data.msg, business }),
+      }).catch((e: unknown) => console.error("Deft Desk copy failed:", e));
+    }
     try {
       await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,

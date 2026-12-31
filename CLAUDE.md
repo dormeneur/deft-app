@@ -25,7 +25,8 @@ at `https://<branch-with-slashes-as-dashes>.withdeft.pages.dev`; the exact URL i
 "Cloudflare Pages: withdeft" check. Open it and confirm it serves the new commit before sending it.
 
 Required env vars live in `.env.local`: `NEXT_PUBLIC_EMAILJS_*` (contact form), `NEXT_PUBLIC_GA_ID`
-(analytics; absent = GA silently skipped).
+(analytics; absent = GA silently skipped). `NEXT_PUBLIC_DESK_URL` copies form messages to Deft Desk, the
+private lead app in its own repo (absent = skipped).
 
 ## Architecture
 
