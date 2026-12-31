@@ -59,7 +59,10 @@ is painted on a laptop and a phone. `SketchSite` is sized only in `cqw`, artwork
 15cqw because the phone overlaps that corner; the full name must stay visible at every width.
 
 **The offer:** free demo, then a launch fee and a monthly fee. The monthly fee covers unlimited changes,
-maintenance and keeping the site running, on every plan, so never list "revision rounds". Domain
+maintenance and keeping the site running, on every plan, so never list "revision rounds". The three plans
+are a ladder: Get Online starts people off, Get Booked is the one we recommend, Run It All is everything.
+The badge says "Our pick", never "most popular", until that is true. `SERVICES` in `pricing.ts` lists every
+service sold on its own, shown on `/pricing`. Domain
 management (setup, renewals, SEO) is also offered; the site does not say whether registrar fees are included.
 
 Brand and founder facts (used across `FounderSnippet` / `About` / `SocialLinks`): Aditya Bharti,

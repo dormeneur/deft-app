@@ -5,7 +5,9 @@ import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Container, Section } from "@/components/ui/layout-wrappers";
 import { BookingButton } from "@/components/ui/BookingButton";
-import { PRICING } from "@/data/pricing";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { PRICING, SERVICES } from "@/data/pricing";
 
 function PaymentSuccessToast() {
   const searchParams = useSearchParams();
@@ -41,9 +43,13 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
             return (
               <article
                 key={plan.id}
-                className="p-6 lg:p-9 grid md:row-span-4 md:grid-rows-subgrid gap-y-6 border-t md:border-t-0 md:border-l border-brand-border first:border-t-0 md:first:border-l-0"
+                className={cn(
+                  "p-6 lg:p-9 grid md:row-span-4 md:grid-rows-subgrid gap-y-6 border-t md:border-t-0 md:border-l border-brand-border first:border-t-0 md:first:border-l-0",
+                  plan.featured && "tone-ink"
+                )}
               >
                 <div>
+                  {plan.featured ? <p className="mb-3 text-[16px] font-semibold text-brand-accent">{labels.popularBadge}</p> : null}
                   <h3 className="font-heading text-[24px] font-semibold leading-[1.1] tracking-tight">{p.name}</h3>
                   <p className="mt-2 text-[16px] text-brand-muted leading-relaxed">{p.tagline}</p>
                 </div>
@@ -79,6 +85,32 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
         </dl>
 
         <p className="mt-10 border-t border-brand-border pt-6 text-[17px] text-brand-muted max-w-[44rem] leading-relaxed">{labels.bookDemoLabel}</p>
+        {heading ? (
+          <Link href="/pricing#services" className="link mt-4 inline-flex min-h-11 items-center text-[16px] font-semibold">See every service and its price</Link>
+        ) : (
+          <div id="services" className="scroll-mt-24 mt-16 md:mt-24">
+            <h2 className="section-headline">Need just one thing?</h2>
+            <p className="mt-5 text-[17px] text-brand-muted max-w-[38rem] leading-relaxed">
+              Buy it on its own or add it to a plan. If it isn&apos;t listed, ask. We&apos;ll quote it at ฿4,000 a day.
+            </p>
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
+              {SERVICES.map((g) => (
+                <div key={g.group}>
+                  <h3 className="font-heading text-[24px] font-semibold tracking-tight pb-4">{g.group}</h3>
+                  <ul>
+                    {g.items.map((s) => (
+                      <li key={s.name} className="flex justify-between gap-6 border-t border-brand-border py-3 text-[17px]">
+                        <span>{s.name}{s.note ? <span className="block text-[16px] text-brand-muted">{s.note}</span> : null}</span>
+                        <span className="shrink-0 font-semibold tabular-nums">{s.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <BookingButton source="pricing" className="mt-10">Book a call</BookingButton>
+          </div>
+        )}
       </Container>
     </Section>
   );
