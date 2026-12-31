@@ -25,6 +25,7 @@ export type BookingSource =
   | 'navbar'
   | 'hero'
   | 'how_it_works'
+  | 'services'
   | 'testimonials'
   | 'pricing'
   | 'floating_widget'

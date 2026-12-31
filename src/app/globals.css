@@ -301,6 +301,55 @@
   .work-panel { scale: var(--sink, 1); position: sticky; top: 4rem; height: calc(100svh - 4rem); }
 }
 
+/* ─────────────────────────────────────────────────────────────────
+   SERVICES: one line winds down the page and draws every service.
+   Stops alternate sides; on a phone the line runs down the margins.
+───────────────────────────────────────────────────────────────── */
+.path-stops { position: relative; display: grid; row-gap: 4.5rem; }
+.path-stop .art { width: 76%; max-width: 27rem; aspect-ratio: 4 / 3; }
+.path-stop[data-side="right"] .art { margin-left: auto; }
+.path-stop[data-side="right"] .copy { padding-left: 2.25rem; }
+.path-stop[data-side="left"] .copy { padding-right: 2.25rem; }
+.path-end { padding-left: 2.25rem; }
+@media (min-width: 768px) {
+  /* Each stop spans two rows and the next starts one row down, so the two
+     columns interlock and the line crosses the gap between them. */
+  .path-stops { grid-template-columns: 1fr 1fr; column-gap: clamp(5rem, 13vw, 11rem); row-gap: 1.5rem; }
+  .path-stop { grid-row: var(--row) / span 2; padding-bottom: 5rem; }
+  .path-stop[data-side="right"] { grid-column: 2; }
+  .path-stop .art { width: 100%; max-width: 32rem; }
+  .path-stop[data-side="right"] .art { margin-left: 0; }
+  .path-stop[data-side="left"] .art { margin-left: auto; }
+  .path-stop:is([data-side="left"], [data-side="right"]) .copy { padding-inline: 0; }
+  .path-stop[data-side="left"] .copy { max-width: 32rem; margin-left: auto; }
+  .path-end { grid-row: var(--row); padding: 0; }
+}
+.path-line { position: absolute; left: 0; overflow: visible; pointer-events: none; fill: none; stroke: var(--b-accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.path-pen { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--b-text); pointer-events: none; will-change: transform; }
+@media (min-width: 768px) { .path-line { stroke-width: 6; } .path-pen { left: -11px; top: -11px; width: 22px; height: 22px; } }
+
+.art svg { width: 100%; height: 100%; overflow: visible; }
+.art-ink { fill: var(--b-bg); } .art-mid { fill: #1B2620; } .art-deep { fill: #0F3D24; } .art-leaf { fill: #1F9A4F; }
+.art-green { fill: var(--b-accent); } .art-pale { fill: var(--b-text); } .art-soft { fill: #33453A; }
+.art-rule { fill: none; stroke: var(--b-bg); stroke-width: 5; }
+.art-code { fill: none; stroke: var(--b-text); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes art-orbit { to { offset-distance: 100%; } }
+@keyframes art-type { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-7px); } }
+.art-orbit { offset-path: path("M200 150C226 116 254 74 296 74C340 74 372 106 372 150C372 194 340 226 296 226C216 226 184 74 104 74C60 74 28 106 28 150C28 194 60 226 104 226C146 226 174 184 200 150Z"); animation: art-orbit 5s linear infinite; }
+.art-type circle { animation: art-type 1.3s ease-in-out infinite; }
+.art-type circle:nth-child(2) { animation-delay: 0.15s; } .art-type circle:nth-child(3) { animation-delay: 0.3s; }
+.art:not([data-on]) :is(.art-orbit, .art-type circle) { animation-play-state: paused; }
+
+/* Once a drawing is closed its parts arrive one after another. Only when the
+   line is live: with no script or reduced motion everything is simply there. */
+.path-stops[data-live] .art svg > * { opacity: 0; scale: 0.82; transform-box: fill-box; transform-origin: 50% 60%; transition: opacity 0.2s, scale 0.25s; }
+.path-stops[data-live] .art svg > .art-grow { scale: 1 0; transform-origin: 50% 100%; }
+.path-stops[data-live] .art[data-on] svg > * { opacity: 1; scale: 1; transition: opacity 0.25s, scale 0.6s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.path-stops[data-live] .art[data-on] svg > :nth-child(2) { transition-delay: 0.09s; }
+.path-stops[data-live] .art[data-on] svg > :nth-child(3) { transition-delay: 0.18s; }
+.path-stops[data-live] .art[data-on] svg > :nth-child(4) { transition-delay: 0.27s; }
+.path-stops[data-live] .art[data-on] svg > :nth-child(n+5) { transition-delay: 0.36s; }
+
 /* Scroll reveals, driven by the scroll position itself with no JavaScript.
    Browsers without scroll timelines simply show the content. */
 @supports (animation-timeline: view()) {
@@ -315,7 +364,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise, .sketch-paint, .sketch-line, .sketch-spin, .sketch-sway, .sketch-float { animation: none; }
+  .rise, .sketch-paint, .sketch-line, .sketch-spin, .sketch-sway, .sketch-float, .art-orbit, .art-type circle { animation: none; }
 }
 
 /* ─────────────────────────────────────────────────────────────────

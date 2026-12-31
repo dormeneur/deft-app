@@ -59,6 +59,12 @@ is painted on a laptop and a phone. `SketchSite` is sized only in `cqw`, artwork
 `store.ts` carries the name to `FinalCTA`, `BookingBand` and the Cal.com notes. Laptop copy starts at
 15cqw because the phone overlaps that corner; the full name must stay visible at every width.
 
+**The services path** (`ServicePath` + `service-art.tsx`, inside `Capabilities`): one line tied to the scroll
+winds past every service, draws it, and ends around a booking button. Each drawing is one unbroken stroke in a
+400 x 300 box (absolute `M L H V C Q A` only) plus fills that pop in when it closes. A new service needs an entry
+in `capabilities.items` and one at the same index in `ART`: odd stops enter and leave on the left, even on the
+right. The line must never cross text; check 390, 640, 820 and 1440 px.
+
 **The offer:** free demo, then a launch fee and a monthly fee. The monthly fee covers unlimited changes,
 maintenance and keeping the site running, on every plan, so never list "revision rounds". The three plans
 are a ladder: Get Online starts people off, Get Booked is the one we recommend, Run It All is everything.
@@ -131,8 +137,8 @@ Instrument Sans for everything else. Corners are `rounded-lg` at most, except bu
 No eyebrow labels above headings, no glows.
 
 Buttons are `.btn-primary` / `.btn-outline` (plus `.btn-sm`); text links are `.link`, underlined at rest.
-Motion: `.rise` (hero entrance), `.reveal` (CSS scroll timeline), `LitText`, the work panels, the film scale-up
-and the hero sketch. Add to one of these before inventing another. Nothing may be readable
+Motion: `.rise` (hero entrance), `.reveal` (CSS scroll timeline), `LitText`, the work panels, the film scale-up,
+the hero sketch and the services path. Add to one of these before inventing another. Nothing may be readable
 only on hover. Wrap hover rules in `@media (hover: hover)` and respect `prefers-reduced-motion`.
 
 UI primitives come from shadcn (Base UI flavour, `components.json`): `ui/accordion` drives the FAQ,

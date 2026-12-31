@@ -21,6 +21,7 @@ export const CONTENT = {
         { title: "Reverse engineering", body: "An old system with no documentation? We work out how it behaves and what its data means, then connect to it or replace it." },
         { title: "Mobile apps", body: "Android and Flutter apps, like VHELP for VIT Chennai students and the sales app for the Jewelry Management System." },
       ],
+      ask: { title: "Not sure which one you need?", body: "Tell us what takes up your time and we'll tell you what we would build." },
     },
     how: {
       title: "You see the work before you spend anything.",
