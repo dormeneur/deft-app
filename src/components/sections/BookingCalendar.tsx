@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLenis } from "lenis/react";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useSketch } from "@/components/sketch/store";
 import { track } from "@/lib/tracking";
@@ -19,6 +20,20 @@ export function BookingCalendar() {
   const notes = name.trim() ? `Business: ${name.trim()} (${kind})` : "";
   const [near, setNear] = useState(false);
   const [state, setState] = useState<"loading" | "ready" | "slow">("loading");
+
+  // Arriving from another page's button. Next scrolls to the hash itself, but
+  // that can lose a race with late content or a Lenis glide still in progress,
+  // so land here explicitly. Once per visit: never pull a reader back later.
+  const lenis = useLenis();
+  const landed = useRef(false);
+  useEffect(() => {
+    if (landed.current || !lenis || !ref.current || window.location.hash !== "#book-calendar") return;
+    landed.current = true;
+    const el = ref.current;
+    const land = () => { lenis.resize(); lenis.scrollTo(el, { immediate: true, force: true }); };
+    land();
+    document.fonts.ready.then(() => requestAnimationFrame(land));
+  }, [lenis]);
 
   useEffect(() => {
     if (!ref.current) return;
