@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, Suspense } from "react";
-import { useLanguage } from "@/context/LanguageContext";
-import { Container, Section } from "@/components/ui/layout-wrappers";
-import { Check } from "lucide-react";
-import { PRICING } from "@/data/pricing";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
-import { useBooking } from "@/components/providers/BookingProvider";
-import { track } from "@/lib/tracking";
+import { Container, Section } from "@/components/ui/layout-wrappers";
+import { BookingButton } from "@/components/ui/BookingButton";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+import { PRICING, SERVICES } from "@/data/pricing";
 
 function PaymentSuccessToast() {
   const searchParams = useSearchParams();
@@ -21,66 +20,97 @@ function PaymentSuccessToast() {
   return null;
 }
 
-// Three plans side by side on one ruled row, and a single CTA underneath —
-// the decision is "talk to us", not "pick a tier and check out".
-export function Pricing({ className, headingAs: Heading = "h2" }: { className?: string; headingAs?: "h1" | "h2" }) {
-  const { lang } = useLanguage();
-  const { openBooking } = useBooking();
-  const labels = PRICING[lang];
-
-  const handleCTA = () => {
-    track.ctaClick("pricing_book_demo", "pricing");
-    openBooking("pricing");
-  };
+// `heading` is off on /pricing, where the page header already carries it.
+export function Pricing({ heading = true }: { heading?: boolean }) {
+  const labels = PRICING.en;
 
   return (
-    <Section id="pricing" variant={Heading === "h1" ? "base" : "divide"} className={className}>
+    <Section id="pricing" tone="paper" className={heading ? undefined : "py-14 md:py-20"}>
       <Suspense fallback={null}><PaymentSuccessToast /></Suspense>
       <Container>
+        {heading ? (
+          <div className="mb-10 md:mb-14">
+            <h2 className="section-headline">{labels.title}</h2>
+            <p className="mt-5 text-[17px] text-brand-muted max-w-[34rem] leading-relaxed">{labels.subtitle}</p>
+          </div>
+        ) : <h2 className="sr-only">Plans</h2>}
 
-        <Heading className={Heading === "h1" ? "display-headline" : "section-headline"}>Pricing</Heading>
-        <p className="mt-4 text-[17px] text-brand-muted max-w-[34rem] leading-relaxed">{labels.subtitle}</p>
-
-        <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-3 border-t border-brand-border">
+        {/* Subgrid keeps price, button and features level across the plans
+            however long each description runs. */}
+        <div className="reveal grid grid-cols-1 md:grid-cols-3 md:grid-rows-[auto_auto_auto_1fr] overflow-hidden rounded-lg border border-brand-border bg-brand-surface">
           {PRICING.plans.map((plan) => {
-            const p = plan[lang];
+            const p = plan.en;
             return (
-              <div
+              <article
                 key={plan.id}
-                className="py-9 md:py-10 md:px-8 md:first:pl-0 md:last:pr-0 border-b border-brand-border md:border-b-0 md:border-l md:first:border-l-0"
+                className={cn(
+                  "p-6 lg:p-9 grid md:row-span-4 md:grid-rows-subgrid gap-y-6 border-t md:border-t-0 md:border-l border-brand-border first:border-t-0 md:first:border-l-0",
+                  plan.featured && "tone-ink"
+                )}
               >
-                <h3 className="font-heading text-[22px] font-semibold text-white tracking-tight">{p.name}</h3>
-                <p className="mt-2 text-[15px] text-brand-muted leading-relaxed md:min-h-[3rem]">{p.tagline}</p>
+                <div>
+                  {plan.featured ? <p className="mb-3 text-[16px] font-semibold text-brand-accent">{labels.popularBadge}</p> : null}
+                  <h3 className="font-heading text-[24px] font-semibold leading-[1.1] tracking-tight">{p.name}</h3>
+                  <p className="mt-2 text-[16px] text-brand-muted leading-relaxed">{p.tagline}</p>
+                </div>
 
-                <p className="mt-7 flex items-baseline gap-2">
-                  <span className="font-heading text-[44px] font-semibold text-white leading-none tracking-tight tabular-nums">
-                    {p.upfront}
+                <p>
+                  <span className="font-heading text-[46px] lg:text-[54px] font-semibold leading-none tracking-tight tabular-nums">{p.upfront}</span>
+                  <span className="block mt-2 text-[16px] text-brand-muted tabular-nums">
+                    to launch, then {p.monthly} a month
                   </span>
-                  <span className="text-[14px] text-brand-subtle">{labels.upfrontLabel}</span>
-                </p>
-                <p className="mt-2 text-[15px] text-brand-muted tabular-nums">
-                  then {p.monthly} {labels.monthLabel}
                 </p>
 
-                <ul className="mt-8 space-y-3">
+                <BookingButton source="pricing" className="w-full px-4">
+                  {p.cta}<span className="sr-only"> for {p.name}</span>
+                </BookingButton>
+
+                <ul>
                   {p.features.map((feat) => (
-                    <li key={feat} className="flex items-start gap-3 text-[15px] text-brand-muted">
-                      <Check className="w-4 h-4 text-brand-teal shrink-0 mt-[3px]" aria-hidden="true" />
-                      {feat}
-                    </li>
+                    <li key={feat} className="border-t border-brand-border py-2.5 text-[16px]">{feat}</li>
                   ))}
                 </ul>
-              </div>
+              </article>
             );
           })}
         </div>
 
-        <div className="md:border-t border-brand-border pt-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <p className="text-[17px] text-white max-w-[34rem]">{labels.bookDemoLabel}</p>
-          <button onClick={handleCTA} className="btn-wipe btn-primary shrink-0 self-start">
-            Book an intro call
-          </button>
-        </div>
+        <dl className="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-8">
+          {labels.promises.map((p) => (
+            <div key={p.title}>
+              <dt className="font-heading text-[clamp(1.6rem,2.6vw,2.2rem)] font-semibold leading-[1.1] tracking-tight">{p.title}</dt>
+              <dd className="mt-3 text-[17px] text-brand-muted leading-relaxed max-w-[34rem]">{p.body}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <p className="mt-10 border-t border-brand-border pt-6 text-[17px] text-brand-muted max-w-[44rem] leading-relaxed">{labels.bookDemoLabel}</p>
+        {heading ? (
+          <Link href="/pricing#services" className="link mt-4 inline-flex min-h-11 items-center text-[16px] font-semibold">See every service and its price</Link>
+        ) : (
+          <div id="services" className="scroll-mt-24 mt-16 md:mt-24">
+            <h2 className="section-headline">Need just one thing?</h2>
+            <p className="mt-5 text-[17px] text-brand-muted max-w-[38rem] leading-relaxed">
+              Buy it on its own or add it to a plan. If it isn&apos;t listed, ask. We&apos;ll quote it at ฿4,000 a day.
+            </p>
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
+              {SERVICES.map((g) => (
+                <div key={g.group}>
+                  <h3 className="font-heading text-[24px] font-semibold tracking-tight pb-4">{g.group}</h3>
+                  <ul>
+                    {g.items.map((s) => (
+                      <li key={s.name} className="flex justify-between gap-6 border-t border-brand-border py-3 text-[17px]">
+                        <span>{s.name}{s.note ? <span className="block text-[16px] text-brand-muted">{s.note}</span> : null}</span>
+                        <span className="shrink-0 font-semibold tabular-nums">{s.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <BookingButton source="pricing" className="mt-10">Book a call</BookingButton>
+          </div>
+        )}
       </Container>
     </Section>
   );

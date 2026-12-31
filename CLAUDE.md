@@ -15,9 +15,14 @@ npx tsc --noEmit       # typecheck only, faster than a full build
 
 There is no test suite. `npm run build` is the gate — it type-checks and prerenders every route.
 
-`npx eslint src` currently reports 2 pre-existing errors (`no-explicit-any` on the Cal.com `cal("ui")`
-call in `FinalCTA`, and `react-hooks/set-state-in-effect` on the `mounted` flag in `Navbar`). They
-predate current work — don't treat them as regressions introduced by your change.
+`npx eslint src` is clean. Keep it that way.
+
+## Shipping
+
+**Always share a preview link before merging to `main`**, and merge only after the user has seen it and
+said yes. `main` deploys to production. Pushing any other branch makes Cloudflare Pages build a preview
+at `https://<branch-with-slashes-as-dashes>.withdeft.pages.dev`; the exact URL is in the commit's
+"Cloudflare Pages: withdeft" check. Open it and confirm it serves the new commit before sending it.
 
 Required env vars live in `.env.local`: `NEXT_PUBLIC_EMAILJS_*` (contact form), `NEXT_PUBLIC_GA_ID`
 (analytics; absent = GA silently skipped).
@@ -32,21 +37,33 @@ no database, no API routes. Third-party services are reached from the client.
 - `src/data/content.ts` — all marketing copy plus the portfolio project list, keyed `en` / `th`.
 - `src/data/pricing.ts` — plans, features, and Stripe payment links.
 
-`src/context/LanguageContext.tsx` **hardcodes English** (`CONTENT.en`); the `th` half of both files
-is currently dead. The `useLanguage()` hook and the `lang` field are kept only so callers compile.
-If you edit copy, edit `en` — syncing `th` achieves nothing until the switcher comes back.
+The site is English only: components read `CONTENT.en` / `PRICING.en` directly and the `th` half of both
+files is dead. If you edit copy, edit `en`.
 
-`FAQ`, `Hero`, `About`, `FounderSnippet` and `FinalCTA` keep their copy inline instead. `content.ts`
-is only read for `services`, `how`, `portfolio` and `contact` — check before assuming a key is live.
+`FAQ`, `Hero`, `About`, `FounderSnippet` and `FinalCTA` keep their copy inline. `content.ts` is read for
+`capabilities`, `how`, `portfolio` and `contact`. Contact details, the site URL and nav links live in
+`src/lib/site.ts`.
 
 **No invented proof.** The site used to ship six made-up testimonials, a "spots almost gone" footer
 line and unmeasured case-study stats ("3x inquiries", "99/100 Lighthouse"). All were removed. Do not
 add reviews, ratings, client counts or result metrics unless the user supplies them as real. Proof on
 this site is the work itself and the founder.
 
-Home page order: `Hero` (which embeds `WorkShowcase`) → `Services` (ticker band) → `HowItWorks` → `Pricing` →
-`FounderSnippet` → `FAQ` → `FinalCTA`. Page-level sections take `headingAs="h1"` when they open a
-route (`Pricing`, `FounderSnippet`); `Portfolio` and `Contact` always render the page `h1`.
+Home page order: `Hero` → `WorkShowcase` → `HowItWorks` → `Film` → `Capabilities` → `Pricing` →
+`FounderSnippet` → `FAQ` → `FinalCTA`. Inner pages open with `PageHeader` (the `h1`), except `/about`,
+which uses `FounderSnippet headingAs="h1"`.
+
+**The hero sketch** (`components/sketch/`) is the site's signature: type a business name and a themed site
+is painted on a laptop and a phone. `SketchSite` is sized only in `cqw`, artwork is SVG in `art.tsx`, and
+`store.ts` carries the name to `FinalCTA`, `BookingBand` and the Cal.com notes. Laptop copy starts at
+15cqw because the phone overlaps that corner; the full name must stay visible at every width.
+
+**The offer:** free demo, then a launch fee and a monthly fee. The monthly fee covers unlimited changes,
+maintenance and keeping the site running, on every plan, so never list "revision rounds". The three plans
+are a ladder: Get Online starts people off, Get Booked is the one we recommend, Run It All is everything.
+The badge says "Our pick", never "most popular", until that is true. `SERVICES` in `pricing.ts` lists every
+service sold on its own, shown on `/pricing`. Domain
+management (setup, renewals, SEO) is also offered; the site does not say whether registrar fees are included.
 
 Brand and founder facts (used across `FounderSnippet` / `About` / `SocialLinks`): Aditya Bharti,
 CS at VIT Chennai, Thai national raised in India, Bangkok-based. GitHub `dormeneur`, Instagram
@@ -54,8 +71,8 @@ CS at VIT Chennai, Thai national raised in India, Bangkok-based. GitHub `dormene
 copy to these — the founder card previously shipped invented metrics and they were removed.
 
 Adding a portfolio project means adding an entry to `CONTENT.en.portfolio.projects`; it appears on
-`/work` (`Portfolio`, one ruled row per project) automatically. The home-page `WorkShowcase` picks
-three by id. Each project has `images: [default, hover]` — the second fades in on hover. Screenshots
+`/work` (`Portfolio`, one ruled row per project) automatically. The home-page `WorkShowcase`
+picks three by id, each a full-screen panel with its own colours that pins while the next slides over. Each project has two `images` (`{ src, alt }`): both pages show both. Screenshots
 live in `public/portfolio/<name>-1.webp` / `-2.webp`, ~1600px wide (sources in the git-ignored `assets/`) — the export has no image
 optimizer, so resize before committing (`sharp` is in `node_modules`).
 
@@ -71,11 +88,10 @@ Cal embed API on mount and fell back to `Cal.ns[...]("modal")`. Cal injects that
 which survives client-side navigation, so a modal opened on one page could reappear on another
 without a click.
 
-**Every page must render `<FinalCTA />`** — it owns `#book-calendar` and is the only thing that loads
-the Cal embed script. All six routes currently do. Keep the id stable.
-
-The Cal namespace/link pair (`project-discussion` / `adityabharti/project-discussion`) now lives only
-in `FinalCTA`.
+`FinalCTA` (home and `/contact`) owns `#book-calendar`; keep the id stable. Every other page renders
+`BookingBand` instead, whose button routes to `/contact#book-calendar`. The Cal embed and its
+namespace/link pair live only in `BookingCalendar`, which loads it when the visitor scrolls near.
+Use `ui/BookingButton` for every "book a call" button.
 
 ### Smooth scrolling
 
@@ -96,52 +112,33 @@ rendered through `next-mdx-remote`. Frontmatter drives sorting by `date`.
 
 ## Styling
 
-Tailwind v4, CSS-first config — there is no `tailwind.config`. Tokens are declared in
-`src/app/globals.css` under `@theme inline` (Tailwind class names) and mirrored in `:root`
-(consumed as raw CSS vars). Adding a brand colour means adding it in **both** places.
+Tailwind v4, CSS-first config: there is no `tailwind.config`. Brand utilities (`bg-brand-bg`,
+`text-brand-text`, `-muted`, `-surface`, `-border`, `-accent`) resolve to `--b-*` variables in
+`src/app/globals.css`, and three tone classes set those variables:
 
-Dark theme only: black `#000` background, hairline `#232323` borders, green `#4ADE80` as the single
-accent (CTAs, active states, small metadata). The amber token exists but is unused. Text is white,
-`brand-muted` (#999) or `brand-subtle` (#8A8A8A) — nothing dimmer, it fails contrast on black.
+| Tone | Used for |
+|---|---|
+| `tone-ink` | green-black brand ground: hero, page headers, capabilities, booking, footer |
+| `tone-paper` | light ground for reading and comparing: work, pricing, FAQ, forms, articles |
+| `tone-green` | the offer, once per page: `HowItWorks` on home, `BookingBand` elsewhere |
+
+Set the ground with `<Section tone="…">` and use the brand utilities inside; never hardcode `text-white`
+or a hex. A new brand colour needs a value in all three tones.
 
 Fonts: Bricolage Grotesque for headlines (`font-heading`, `.display-headline`, `.section-headline`),
-Instrument Sans for everything else. Sections are separated by rules (`Section variant="divide"`) and
-ruled rows, not cards; corners are `rounded-lg` at most — except buttons, which are full capsules. No eyebrow labels above headings, no glows.
+Instrument Sans for everything else. Corners are `rounded-lg` at most, except buttons, which are capsules.
+No eyebrow labels above headings, no glows.
 
-### Interaction primitives
-
-`globals.css` defines a small set of reusable, JS-free effects. Prefer them over per-component
-hover styling — they are what makes the interactions feel like one system:
-
-| Class | Effect |
-|---|---|
-| `.btn-wipe` | radial colour wipe + lift on hover. Add `.btn-wipe-teal` / `.btn-wipe-light` when green / white should flood a dark or outline button; the default white suits green buttons |
-| `.btn-primary` / `.btn-ghost` / `.btn-sm` | button shape and colour. Every CTA is `btn-wipe btn-primary` (or `btn-wipe btn-wipe-light btn-ghost` for the secondary) |
-| `.link-rule` | text link whose underline draws in from the left |
-| `.ticker` | the services band: a fast full-width marquee (`Services`). Speed is the `animation` duration in `globals.css`; hover slows it via `playbackRate` in JS (changing the duration on hover makes the track jump) |
-| `.nose-nudge` | the hero's "See pricing" shape: pulls right, snaps back, bounces, rests, repeats. Paused on hover, off under reduced motion and below `sm` |
-| `.rise` | hero entrance (fade + lift + blur), staggered with `--i`. Used once, in `Hero` — don't spread it across sections |
-| `.card-wipe` | corner dot expands to flood the whole card — pair with Tailwind `group-hover:` for text recolouring |
-| `[data-tooltip="…"]` | CSS tooltip above the element. Never put it on something with `overflow: hidden` (e.g. `.btn-wipe`) — it gets clipped |
-| `.social-pill` | icon pill that opens to show the handle in the platform's colour; used by `ui/SocialLinks` |
-| `.progress-loader` | brand loading bar, used by `src/app/loading.tsx` |
-
-Every hover-only rule is wrapped in `@media (hover: hover)` so touch devices never latch a hover
-state, and all of them are damped under `prefers-reduced-motion`. Keep new effects to the same two
-rules.
+Buttons are `.btn-primary` / `.btn-outline` (plus `.btn-sm`); text links are `.link`, underlined at rest.
+Motion: `.rise` (hero entrance), `.reveal` (CSS scroll timeline), `LitText`, the work panels, the film scale-up
+and the hero sketch. Add to one of these before inventing another. Nothing may be readable
+only on hover. Wrap hover rules in `@media (hover: hover)` and respect `prefers-reduced-motion`.
 
 UI primitives come from shadcn (Base UI flavour, `components.json`): `ui/accordion` drives the FAQ,
 `ui/input` / `ui/textarea` the contact form. Add more with `npx shadcn@latest add <name>`, then check
 the generated imports — the CLI once wrote `from "cn"` and installed an unrelated npm package; it must
 be `@/lib/utils`. CTAs are raw `<button>` / `<Link>` with the button classes above.
 
-`components/ui/layout-wrappers.tsx` exports `Section` (vertical rhythm + background variant) and
-`Container` (max width). Use them rather than repeating `py-20 md:py-28` / `max-w-[1280px]`.
-`Section` still accepts a legacy `bg` prop that just maps onto `variant="divide"`.
-
-`Section` drops its default `py-20 md:py-28` entirely when the caller's className contains any
-vertical padding — tailwind-merge cannot cancel a `md:` variant with a plain `pt-32`, so the default
-used to survive at desktop widths and stack on top of the override. If you pass padding, pass all of
-it including the `md:` step. Two adjacent `Section`s always produce ~224px between their content at
-`md+`; that is the site rhythm, but it is wrong when the two are really one logical section (this is
-what made the insights pages look broken).
+`components/ui/layout-wrappers.tsx` exports `Section` (rhythm + tone), `Container` (max width) and
+`PageHeader`. Pass `rule` to `Section` when it follows another section of the same tone. When overriding
+padding, pass the `md:` step too.

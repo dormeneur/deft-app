@@ -1,108 +1,48 @@
 import { cn } from "@/lib/utils";
-import React from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 
-// ─────────────────────────────────────────────────────────────
-// Section
-// All sections share the same dark background (#0A0A0A).
-// Visual rhythm comes from subtle border-top separators, not
-// alternating background colours.
-// ─────────────────────────────────────────────────────────────
-
-interface SectionProps extends React.HTMLAttributes<HTMLElement> {
-  id?: string;
-  className?: string;
-  children: React.ReactNode;
-  /**
-   * "base"    → pure black  #0A0A0A  (default, used for most sections)
-   * "surface" → #141414     (slightly elevated — for cards embedded in page)
-   * "divide"  → base + a 1px top border separator
-   * "flush"   → no padding, no overflow-hidden (for full-bleed sections)
-   */
-  variant?: "base" | "surface" | "divide" | "flush";
-
-  // Legacy compat — old bg prop mapped to variant
-  bg?: "white" | "muted" | "dark" | "teal";
+// `tone` picks the ground (see TONES in globals.css); everything inside reads
+// its colours from it. `rule` draws a line on top, for two neighbouring
+// sections that share a tone.
+interface SectionProps extends HTMLAttributes<HTMLElement> {
+  tone?: "ink" | "paper" | "green";
+  rule?: boolean;
 }
 
-export function Section({
-  id,
-  className,
-  children,
-  variant,
-  bg,
-  ...props
-}: SectionProps) {
-  // Map legacy bg prop to variant for backward compatibility
-  const resolvedVariant = variant ?? (bg ? "divide" : "base");
-
-  const variantClasses = {
-    base: "bg-brand-bg",
-    surface: "bg-brand-surface",
-    divide: "bg-brand-bg border-t border-brand-border",
-    flush: "bg-brand-bg",
-  };
-
-  const isFlush = resolvedVariant === "flush";
-
-  // ponytail: tailwind-merge can't drop `md:py-28` when a caller passes a
-  // plain `pt-32`, so the default used to survive at md+ and stack on top of
-  // the override — that was the mystery gap between sections. If the caller
-  // sets any vertical padding, they own all of it.
-  const hasOwnPadding = /(^|\s)(p|py|pt|pb)-/.test(className ?? "");
-
+export function Section({ className, children, tone = "ink", rule, ...props }: SectionProps) {
   return (
-    <section
-      id={id}
-      className={cn(
-        !isFlush && !hasOwnPadding && "py-20 md:py-28",
-        "relative overflow-hidden",
-        variantClasses[resolvedVariant],
-        className
-      )}
-      {...props}
-    >
+    <section className={cn(`tone-${tone} py-16 md:py-28`, className)} {...props}>
+      {rule ? (
+        <Container className="-mt-16 md:-mt-28 mb-16 md:mb-28" aria-hidden="true">
+          <div className="border-t border-brand-border" />
+        </Container>
+      ) : null}
       {children}
     </section>
   );
 }
 
-// ─────────────────────────────────────────────────────────────
-// Container
-// ─────────────────────────────────────────────────────────────
-
-interface ContainerProps extends React.HTMLAttributes<HTMLDivElement> {
-  className?: string;
-  children: React.ReactNode;
-  /**
-   * "default" → max-w-[1100px]  standard sections
-   * "wide"    → max-w-[1300px]  full-bleed layouts
-   * "narrow"  → max-w-[780px]   reading / article
-   */
-  size?: "default" | "wide" | "narrow";
-}
-
-export function Container({
-  className,
-  children,
-  size = "default",
-  ...props
-}: ContainerProps) {
-  const sizeClasses = {
-    default: "max-w-[1280px]",
-    wide: "max-w-[1400px]",
-    narrow: "max-w-[780px]",
-  };
-
+export function Container({ className, children, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
-      className={cn(
-        "mx-auto w-full px-6 md:px-10",
-        sizeClasses[size],
-        className
-      )}
-      {...props}
-    >
+    <div className={cn("mx-auto w-full max-w-[1280px] px-6 md:px-10", className)} {...props}>
       {children}
     </div>
+  );
+}
+
+// The ink band every inner page opens with. It also gives the fixed navbar a
+// dark ground to sit on, whatever tone the page body uses.
+export function PageHeader({ title, children }: { title: ReactNode; children?: ReactNode }) {
+  return (
+    <header className="tone-ink pt-32 pb-14 md:pt-40 md:pb-20">
+      <Container>
+        <h1 className="display-headline">{title}</h1>
+        {children ? (
+          <p className="mt-6 max-w-[38rem] text-[17px] md:text-[19px] leading-relaxed text-brand-muted text-pretty">
+            {children}
+          </p>
+        ) : null}
+      </Container>
+    </header>
   );
 }

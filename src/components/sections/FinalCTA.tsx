@@ -1,56 +1,48 @@
 "use client";
 
-import { useEffect } from "react";
-import Cal, { getCalApi } from "@calcom/embed-react";
-import { Container } from "@/components/ui/layout-wrappers";
-import { track } from "@/lib/tracking";
+import { useSketch } from "@/components/sketch/store";
+import { Container, Section } from "@/components/ui/layout-wrappers";
+import { BookingButton } from "@/components/ui/BookingButton";
+import { BookingCalendar } from "@/components/sections/BookingCalendar";
+import { EMAIL, LINE_URL, PHONE, PHONE_HREF } from "@/lib/site";
 
-const CAL_NAMESPACE = "project-discussion";
-const CAL_LINK = "adityabharti/project-discussion";
-
-// Owns #book-calendar — every "book a call" button on the site scrolls here.
+// Home and /contact: the live calendar. Owns #book-calendar, which is where
+// every "book a call" button leads.
 export function FinalCTA() {
-    useEffect(() => {
-        (async () => {
-            try {
-                const cal = await getCalApi({ namespace: CAL_NAMESPACE });
-                cal("ui", { hideEventTypeDetails: false, layout: "month_view", theme: "dark" } as any);
-                cal("on", { action: "bookingSuccessful", callback: () => track.bookingComplete("final_cta") });
-            } catch { /* silently ignore if Cal.com fails to load */ }
-        })();
-    }, []);
+  const name = useSketch().name.trim();
+  return (
+    <Section id="book">
+      <Container>
+        <div className="mb-10 md:mb-12">
+          <h2 className="display-headline [overflow-wrap:anywhere]">{name ? `Let's build ${name}.` : "Pick a time that suits you."}</h2>
+          <p className="mt-5 text-[17px] md:text-[18px] text-brand-muted leading-relaxed max-w-[36rem]">
+            A free 30-minute call. Pick a slot, tell us what you need, and we
+            start on your demo.
+          </p>
+        </div>
 
-    return (
-        <section id="book" className="bg-black border-t border-brand-border">
-            <Container className="py-20 md:py-28">
+        <BookingCalendar />
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 lg:items-end mb-12">
-                    <h2 className="display-headline max-w-[12ch]">Pick a time that suits you.</h2>
-                    <p className="text-[17px] md:text-[19px] text-brand-muted leading-relaxed max-w-[32rem]">
-                        An intro call with no commitment. Tell us what you need and
-                        we&apos;ll tell you honestly whether we can help.
-                    </p>
-                </div>
+        <p className="mt-8 text-[17px] text-brand-muted leading-relaxed">
+          Prefer not to book a slot?{" "}
+          <a href={`mailto:${EMAIL}`} className="link text-brand-text">Email us</a>,{" "}
+          <a href={LINE_URL} target="_blank" rel="noopener noreferrer" className="link text-brand-text">message on LINE</a>{" "}
+          or call <a href={PHONE_HREF} className="link text-brand-text whitespace-nowrap">{PHONE}</a>.
+        </p>
+      </Container>
+    </Section>
+  );
+}
 
-                <div id="book-calendar" className="scroll-mt-24">
-                    <Cal
-                        namespace={CAL_NAMESPACE}
-                        calLink={CAL_LINK}
-                        style={{ width: "100%", minHeight: "600px", overflow: "scroll" }}
-                        config={{ layout: "month_view", useSlotsViewOnSmallScreen: "true", theme: "dark" }}
-                    />
-                </div>
-
-                {/* Always shown, and the only thing left if the calendar embed
-                    is blocked or slow. */}
-                <p className="mt-8 text-[16px] text-brand-muted">
-                    Prefer not to book a slot?{" "}
-                    <a href="mailto:work.adityabharti@gmail.com" className="link-rule text-white">Email us</a>,{" "}
-                    <a href="https://line.me/ti/p/~aditya_bharti" target="_blank" rel="noopener noreferrer" className="link-rule text-white">message on LINE</a>{" "}
-                    or call <a href="tel:+66638232303" className="link-rule text-white">+66 63 823 2303</a>.
-                </p>
-
-            </Container>
-        </section>
-    );
+// Every other page: one line and one button, no third-party embed to wait for.
+export function BookingBand() {
+  const name = useSketch().name.trim();
+  return (
+    <Section id="book" tone="green" className="py-14 md:py-20">
+      <Container className="flex flex-col md:flex-row md:items-center md:justify-between gap-7">
+        <h2 className="section-headline max-w-[18ch] [overflow-wrap:anywhere]">{name ? `See ${name} before you pay for it.` : "See yours before you pay for it."}</h2>
+        <BookingButton source="final_cta" className="self-start md:self-auto shrink-0">Book a free intro call</BookingButton>
+      </Container>
+    </Section>
+  );
 }

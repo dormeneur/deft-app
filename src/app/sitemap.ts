@@ -1,9 +1,11 @@
 import { MetadataRoute } from 'next';
+import { SITE_URL } from '@/lib/site';
+import { getAllPosts } from '@/lib/mdx';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://deft-websites.vercel.app';
+  const baseUrl = SITE_URL;
   return [
     {
       url: baseUrl,
@@ -41,5 +43,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.6,
     },
+    ...getAllPosts().map((post) => ({
+      url: `${baseUrl}/insights/${post.slug}`,
+      lastModified: new Date(post.meta.date),
+      priority: 0.5,
+    })),
   ];
 }

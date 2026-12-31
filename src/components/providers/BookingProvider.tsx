@@ -13,11 +13,10 @@ import { track, type BookingSource } from "@/lib/tracking";
  * `Cal.ns[...]("modal")` whenever a page had no inline calendar. That injected
  * Cal's modal into <body>, which survives client-side navigation — so a modal
  * opened on one page could reappear on the next one without a click. The embed
- * script is now loaded only by FinalCTA, which renders the inline calendar.
+ * script is now loaded only by BookingCalendar, which renders the inline calendar.
  *
- * Contract: every page renders <FinalCTA />, so `#book-calendar` is always on
- * the page and we scroll to it. The /contact redirect is a safety net for a
- * page that forgets.
+ * Home and /contact render <FinalCTA />, so there we scroll to the calendar.
+ * Every other page renders <BookingBand /> and goes to /contact#book-calendar.
  */
 export function useBooking() {
   const router = useRouter();
@@ -30,8 +29,13 @@ export function useBooking() {
       const calendar = document.getElementById("book-calendar");
       if (calendar) {
         // Lenis owns the scroll position when it is running; a native smooth
-        // scroll would fight it. Offset matches the calendar's scroll-mt-24.
-        if (lenis) lenis.scrollTo(calendar, { offset: -96 });
+        // scroll would fight it. It honours the calendar's
+        // scroll-mt-24 itself, so no offset here.
+        // It also fixes its target when it starts, so if a late font or image
+        // changes the page height on the way, land again on the real position.
+        if (lenis) {
+          lenis.scrollTo(calendar, { onComplete: () => lenis.scrollTo(calendar) });
+        }
         else calendar.scrollIntoView({ block: "start" });
         return;
       }

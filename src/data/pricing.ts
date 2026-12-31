@@ -27,6 +27,7 @@ export type PricingLabels = {
   popularBadge: string;
   upfrontLabel: string;
   monthLabel: string;
+  promises: { title: string; body: string }[];
   bookDemoLabel: string;
   bookDemoCta: string;
 };
@@ -39,13 +40,17 @@ export type PricingConfig = {
 
 export const PRICING: PricingConfig = {
   en: {
-    title: "Simple, Honest Pricing",
+    title: "One fee to launch, one to keep it running.",
     subtitle:
-      "No hidden fees. No confusing contracts. Pick the plan that fits your business.",
-    popularBadge: "Most Popular",
+      "Your demo comes first and it is free. You only choose a plan once you have seen it.",
+    popularBadge: "Our pick for most shops",
     upfrontLabel: "upfront",
     monthLabel: "/ month",
-    bookDemoLabel: "Not sure which plan fits, or building more than a website? Tell us what you need on a call.",
+    promises: [
+      { title: "Don't like it? We redo it.", body: "Ask for any change, as many times as you need. We work through them one at a time, and it's all covered by the monthly fee, along with maintenance and keeping your site up and running." },
+      { title: "Have a domain? Hand it over.", body: "Tell us your domains and we manage them for you: setup, renewals and SEO. No registrar dashboards for you to learn." },
+    ],
+    bookDemoLabel: "Pay for a year of Get Booked or Run It All and one month is free. Ad spend, LINE message plans and domain fees are paid separately, at cost.",
     bookDemoCta: "Book a Free Demo",
   },
   th: {
@@ -55,6 +60,7 @@ export const PRICING: PricingConfig = {
     popularBadge: "ยอดนิยม",
     upfrontLabel: "ค่าเริ่มต้น",
     monthLabel: "/ เดือน",
+    promises: [],
     bookDemoLabel: "ยังไม่แน่ใจว่าแพ็กเกจไหนเหมาะกับคุณ? ดู demo เว็บไซต์ของคุณก่อน — ฟรี",
     bookDemoCta: "จอง Demo ฟรี",
   },
@@ -64,21 +70,20 @@ export const PRICING: PricingConfig = {
       id: "starter",
       stripeLink: "https://buy.stripe.com/00w4gz6xwcIC4Jv1X7b7y06",
       en: {
-        name: "Online Presence",
-        tagline: "Customers can find you, trust you, and contact you.",
+        name: "Get Online",
+        tagline: "A proper website, so people who look you up find you.",
         upfront: "฿2,000",
         monthly: "฿200",
         description:
-          "A clean, fast website that shows up on Google and gives customers a reason to choose you.",
+          "A clean, fast website with your details on it.",
         features: [
           "3–5 page website",
-          "Mobile-friendly design",
-          "Contact form",
-          "Google Maps embed",
+          "English and Thai",
+          "Contact form and map",
           "Basic SEO setup",
-          "1 revision round",
+          "Unlimited changes",
         ],
-        cta: "Start with a Demo",
+        cta: "Start with a demo",
       },
       th: {
         name: "Starter",
@@ -103,22 +108,23 @@ export const PRICING: PricingConfig = {
       featured: true,
       stripeLink: "https://buy.stripe.com/cNi6oHaNM6ke0tf31bb7y08",
       en: {
-        name: "Growth Engine",
-        tagline: "Your website actively generates new inquiries every week.",
-        upfront: "฿6,000",
-        monthly: "฿600",
+        name: "Get Booked",
+        tagline: "A website that takes bookings, plus Google and LINE to bring people to it.",
+        upfront: "฿9,900",
+        monthly: "฿3,500",
         description:
-          "A full-featured website with gallery, blog, booking forms, and SEO that brings in leads while you work.",
+          "A booking website with Google and LINE looked after every month.",
         features: [
-          "Up to 10 pages",
-          "Gallery / Blog section",
-          "Supabase backend",
-          "Booking & inquiry forms",
-          "SEO optimisation",
-          "2 revision rounds",
-          "Priority response",
+          "Website of up to 10 pages",
+          "Online booking and enquiries",
+          "Gallery or blog",
+          "Google profile set up and kept fresh",
+          "Replies to your Google reviews",
+          "LINE account and menu set up",
+          "4 LINE broadcasts a month",
+          "Unlimited changes",
         ],
-        cta: "Start with a Demo",
+        cta: "Start with a demo",
       },
       th: {
         name: "Growth",
@@ -143,22 +149,22 @@ export const PRICING: PricingConfig = {
       id: "premium",
       stripeLink: "https://buy.stripe.com/cNi9AT4po382a3PbxHb7y07",
       en: {
-        name: "Full Transformation",
-        tagline: "A complete digital system that works while you sleep.",
-        upfront: "฿15,000",
-        monthly: "฿1,500",
+        name: "Run It All",
+        tagline: "Your whole online side, done for you every month.",
+        upfront: "฿21,900",
+        monthly: "฿21,900",
         description:
-          "Custom-built from scratch. Admin dashboard, payment integration, advanced SEO, and dedicated monthly support.",
+          "Website, search, social, reels and ads in one plan.",
         features: [
-          "Unlimited pages",
-          "Custom design system",
-          "Admin dashboard",
-          "Payment integration",
-          "Advanced SEO",
-          "Unlimited revisions",
-          "Dedicated monthly support",
+          "Everything in Get Booked",
+          "Dashboard and online payments",
+          "12 Facebook and Instagram posts",
+          "4 reels, filmed and edited",
+          "Facebook and Instagram ads",
+          "Local SEO every month",
+          "Unlimited changes",
         ],
-        cta: "Start with a Demo",
+        cta: "Start with a demo",
       },
       th: {
         name: "Premium",
@@ -181,3 +187,37 @@ export const PRICING: PricingConfig = {
     },
   ],
 };
+
+// Everything that can be bought on its own. Shown on /pricing only, so
+// "can you also do this?" always has a price next to it.
+export const SERVICES: { group: string; items: { name: string; note?: string; price: string }[] }[] = [
+  {
+    group: "Every month",
+    items: [
+      { name: "Google Maps and reviews", note: "Profile updates, photos and review replies", price: "฿1,500" },
+      { name: "LINE broadcasts", note: "4 a month, designed and sent", price: "฿1,900" },
+      { name: "Facebook and Instagram ads", note: "Up to ฿20,000 ad spend, then 15% of the rest", price: "฿4,500" },
+      { name: "Google ads", note: "Up to ฿20,000 ad spend, then 15% of the rest", price: "฿4,500" },
+      { name: "Local SEO", note: "Pages and fixes that help you get found", price: "฿4,500" },
+      { name: "Social posts", note: "12 a month on Facebook and Instagram", price: "฿4,900" },
+      { name: "4 reels", note: "One filming visit, edited and posted", price: "฿7,500" },
+      { name: "8 reels", note: "Two filming visits", price: "฿13,500" },
+    ],
+  },
+  {
+    group: "One-off",
+    items: [
+      { name: "Two trial reels", note: "Try us before you sign up for more", price: "฿3,500" },
+      { name: "Google profile setup", price: "฿2,500" },
+      { name: "LINE account and menu setup", price: "฿3,500" },
+      { name: "Ad account and tracking setup", note: "In your own name, so you keep it", price: "฿3,500" },
+      { name: "Extra landing page", price: "฿2,500" },
+      { name: "Menu design with QR code", price: "฿2,500" },
+      { name: "Logo and brand basics", price: "฿4,500" },
+      { name: "Photo half-day", note: "Photographer included", price: "฿5,900" },
+      { name: "Email on your own domain", price: "฿1,500" },
+      { name: "Booking or ordering system", price: "from ฿6,500" },
+      { name: "AI assistant for your site or LINE", note: "Then ฿1,500 a month", price: "฿9,000" },
+    ],
+  },
+];

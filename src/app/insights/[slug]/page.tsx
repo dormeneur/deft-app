@@ -1,4 +1,3 @@
-import React from 'react';
 import { getPostBySlug, getPostSlugs } from '@/lib/mdx';
 import { notFound } from 'next/navigation';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -7,7 +6,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Container, Section } from '@/components/ui/layout-wrappers';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { FinalCTA } from '@/components/sections/FinalCTA';
+import { BookingBand } from '@/components/sections/FinalCTA';
 import { FloatingContact } from '@/components/ui/FloatingContact';
 
 export async function generateStaticParams() {
@@ -40,27 +39,27 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     <main className="flex-1 flex flex-col">
       <Navbar />
 
-      {/* Header and article are one section — splitting them stacked two lots
-          of section padding in the middle of a single piece of writing. */}
-      <Section id="post" className="pt-32 pb-20 md:pt-40 md:pb-28">
-        <Container className="max-w-[800px]">
-          <Link href="/insights" className="link-rule inline-flex items-center gap-2 text-[15px] font-medium text-brand-muted hover:text-white mb-10">
-            <ArrowLeft className="w-4 h-4" /> All insights
+      <header className="tone-ink pt-32 pb-14 md:pt-40 md:pb-20">
+        <Container className="max-w-[840px]">
+          <Link href="/insights" className="inline-flex min-h-11 items-center gap-2 text-[16px] font-medium text-brand-muted hover:text-brand-text mb-4">
+            <ArrowLeft className="size-4" aria-hidden="true" /> All insights
           </Link>
-          <div className="text-[14px] text-brand-subtle mb-4">
-            {new Date(post.meta.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
-          </div>
-          <h1 className="section-headline mb-10">
-            {post.meta.title}
-          </h1>
+          <h1 className="section-headline">{post.meta.title}</h1>
+          <time dateTime={post.meta.date} className="mt-6 block text-[16px] text-brand-muted">
+            {new Date(post.meta.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+          </time>
+        </Container>
+      </header>
 
-          <article className="prose prose-lg prose-invert prose-headings:font-semibold prose-headings:tracking-tight prose-h1:text-3xl prose-h2:text-2xl prose-a:text-brand-teal prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl w-full max-w-none border-t border-brand-border pt-10">
+      <Section id="post" tone="paper" className="py-14 md:py-20">
+        <Container className="max-w-[840px]">
+          <article className="prose prose-lg prose-headings:font-semibold prose-headings:tracking-tight max-w-none">
             <MDXRemote source={post.content} />
           </article>
         </Container>
       </Section>
 
-      <FinalCTA />
+      <BookingBand />
       <Footer />
       <FloatingContact />
     </main>

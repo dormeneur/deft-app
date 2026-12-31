@@ -1,21 +1,20 @@
 "use client";
 
 import React, { useState } from "react";
-import { useLanguage } from "@/context/LanguageContext";
+import { CONTENT } from "@/data/content";
 import { Container, Section } from "@/components/ui/layout-wrappers";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { CopyEmail } from "@/components/ui/CopyEmail";
 import { SocialLinks } from "@/components/ui/SocialLinks";
-import { Copy, Check } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import emailjs from "@emailjs/browser";
 import { toast } from "sonner";
 import { track } from "@/lib/tracking";
+import { EMAIL, PHONE, PHONE_HREF } from "@/lib/site";
 
-const EMAIL = "work.adityabharti@gmail.com";
-const PHONE = "+66 63 823 2303";
 
 const formSchema = z.object({
   name: z.string().min(2, "Please enter your name"),
@@ -25,17 +24,18 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-const FIELD = "bg-brand-surface border-brand-border text-[16px] md:text-[16px] text-white placeholder:text-brand-subtle";
+// Border is the muted text colour, not the hairline: a field edge needs 3:1.
+const FIELD = "rounded-md bg-brand-surface border-brand-muted text-[17px] md:text-[17px] text-brand-text placeholder:text-brand-muted focus-visible:border-brand-accent focus-visible:ring-brand-accent/30 aria-invalid:border-[var(--b-error)]";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
-  return <p id={id} role="alert" className="text-red-400 text-[13px] mt-2">{message}</p>;
+  return <p id={id} role="alert" className="text-[var(--b-error)] text-[15px] mt-2">{message}</p>;
 }
 
-export function Contact({ className }: { className?: string }) {
-  const { t } = useLanguage();
+export function Contact() {
+  const t = CONTENT.en;
   const [isSending, setIsSending] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [sent, setSent] = useState(false);
 
   const {
     register,
@@ -44,19 +44,9 @@ export function Contact({ className }: { className?: string }) {
     formState: { errors },
   } = useForm<FormValues>({ resolver: zodResolver(formSchema) });
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-      toast.success("Email copied");
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast.error(`Copy failed — ${EMAIL}`);
-    }
-  };
-
   const onSubmit = async (data: FormValues) => {
     setIsSending(true);
+    setSent(false);
     try {
       await emailjs.send(
         process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
@@ -84,7 +74,7 @@ export function Contact({ className }: { className?: string }) {
           .catch((e: unknown) => console.error("EmailJS auto-reply failed:", e));
       }
       track.formSubmission("success");
-      toast.success(t.contact.sent);
+      setSent(true);
       reset();
     } catch (error: unknown) {
       console.error("EmailJS Error Details:", error);
@@ -96,20 +86,14 @@ export function Contact({ className }: { className?: string }) {
   };
 
   return (
-    <Section id="contact" className={className}>
+    <Section id="contact" tone="paper" className="py-14 md:py-20">
       <Container>
-        <h1 className="display-headline">Send us a message.</h1>
-        <p className="mt-6 text-[17px] md:text-[19px] text-brand-muted max-w-[32rem] leading-relaxed">
-          Tell us what you need and we&apos;ll reply within a day. Or scroll
-          down and pick a time for a call.
-        </p>
-
-        <div className="mt-14 md:mt-20 grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-14 lg:gap-20 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-14 lg:gap-20 items-start">
 
           <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6 max-w-[620px]">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
-                <label htmlFor="contact-name" className="block text-[14px] font-medium text-white mb-2">
+                <label htmlFor="contact-name" className="block text-[16px] font-medium mb-2">
                   {t.contact.fields.name}
                 </label>
                 <Input
@@ -123,7 +107,7 @@ export function Contact({ className }: { className?: string }) {
                 <FieldError id="contact-name-error" message={errors.name?.message} />
               </div>
               <div>
-                <label htmlFor="contact-email" className="block text-[14px] font-medium text-white mb-2">
+                <label htmlFor="contact-email" className="block text-[16px] font-medium mb-2">
                   {t.contact.fields.email}
                 </label>
                 <Input
@@ -140,7 +124,7 @@ export function Contact({ className }: { className?: string }) {
             </div>
 
             <div>
-              <label htmlFor="contact-msg" className="block text-[14px] font-medium text-white mb-2">
+              <label htmlFor="contact-msg" className="block text-[16px] font-medium mb-2">
                 What do you need?
               </label>
               <Textarea
@@ -155,33 +139,21 @@ export function Contact({ className }: { className?: string }) {
               <FieldError id="contact-msg-error" message={errors.msg?.message} />
             </div>
 
-            <button disabled={isSending} type="submit" className="btn-wipe btn-primary disabled:opacity-60 disabled:pointer-events-none">
+            <button disabled={isSending} type="submit" className="btn-primary w-full sm:w-auto">
               {isSending ? t.contact.sending : t.contact.send}
             </button>
+            <p role="status" className="text-[17px] font-medium text-brand-accent empty:hidden">{sent ? t.contact.sent : ""}</p>
           </form>
 
-          {/* Direct lines — plain rows, no card stack */}
-          <div className="text-[16px] text-brand-muted leading-relaxed">
-            <button
-              type="button"
-              onClick={copyEmail}
-              aria-label={`Copy email address ${EMAIL}`}
-              className="group flex items-center gap-2 py-2 -mt-2 text-white text-left break-all"
-            >
-              <span className="link-rule">{EMAIL}</span>
-              {copied
-                ? <Check className="w-4 h-4 text-brand-teal shrink-0" />
-                : <Copy className="w-4 h-4 text-brand-subtle group-hover:text-brand-teal transition-colors shrink-0" />}
-            </button>
-
-            <a href="tel:+66638232303" className="inline-block py-2 text-white hover:text-brand-teal transition-colors">{PHONE}</a>
-
-            <SocialLinks className="mt-6" />
-
-            <p className="mt-8 text-[15px]">
+          <div className="text-[17px] leading-relaxed">
+            <h2 className="font-heading text-[24px] font-semibold tracking-tight mb-3">Or reach us directly</h2>
+            <CopyEmail />
+            <a href={PHONE_HREF} className="link inline-flex min-h-11 items-center">{PHONE}</a>
+            <SocialLinks className="mt-2" />
+            <p className="mt-6 border-t border-brand-border pt-6 text-[16px] text-brand-muted">
               535 Sukhumvit Rd, Watthana, Bangkok 10110
               <br />
-              Mon–Fri · 09:00–18:00 ICT
+              Monday to Friday, 09:00 to 18:00
             </p>
           </div>
 
