@@ -10,10 +10,9 @@ import { Container } from "@/components/ui/layout-wrappers";
 // frame still reads as intentional: the poster frame shows, and behind it the
 // wordmark on the surface colour, so there is no black hole and no layout jump.
 //
-// The film's own opening title is the hero headline word for word, so the first
-// pass skips it and starts on the first client site, the same frame as the poster.
-const FIRST_FRAME = 6.2;
-
+// The files are cut to open on the first client site (the poster frame), because
+// the film's title card repeats the hero headline. Don't seek instead: Cloudflare
+// Pages ignores range requests, so setting currentTime has no effect there.
 export function Film() {
   const ref = useRef<HTMLVideoElement>(null);
   const heldByUser = useRef(false);
@@ -22,8 +21,6 @@ export function Film() {
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
-    // Metadata can arrive before React attaches onLoadedMetadata
-    if (v.readyState >= 1 && v.currentTime === 0) v.currentTime = FIRST_FRAME;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const io = new IntersectionObserver(
       ([e]) => {
@@ -62,7 +59,6 @@ export function Film() {
             playsInline
             preload="metadata"
             poster="/hero-poster.webp"
-            onLoadedMetadata={(e) => { if (e.currentTarget.currentTime === 0) e.currentTarget.currentTime = FIRST_FRAME; }}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             aria-label="A 45-second film: questions about a business turn into live websites, software, AI features and automations."
