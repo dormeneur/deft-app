@@ -302,6 +302,37 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────
+   RESTAURANTS: three sites in one frame. On a wide screen one is open at
+   laptop shape and two wait at phone shape; the widths add up so that no
+   screenshot is ever cropped at rest. On a phone it is a row to swipe.
+───────────────────────────────────────────────────────────────── */
+.trio { position: relative; display: flex; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-inline: 1.5rem; scroll-padding-inline: 1.5rem; }
+.trio::-webkit-scrollbar { display: none; }
+.trio-item { flex: 0 0 min(76vw, 20rem); scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius); }
+.trio-view { position: relative; aspect-ratio: 390 / 844; overflow: hidden; }
+.trio-wide, .trio-pick, .trio-hint { display: none; }
+.trio-copy { padding: 1.25rem 1.25rem 1.5rem; }
+@media (min-width: 768px) { .trio { padding-inline: 2.5rem; scroll-padding-inline: 2.5rem; } }
+@media (min-width: 900px) {
+  /* laptop 1.6 : phone 0.462, heights equal */
+  .trio { overflow: visible; }
+  .trio-item { position: relative; flex: 0.462 1 0; min-width: 0; transition: flex-grow 0.7s cubic-bezier(0.65, 0, 0.2, 1); }
+  .trio-item[data-open] { flex-grow: 1.6; }
+  .trio-view { aspect-ratio: auto; height: calc((min(100vw, 1280px) - 6.5rem) / 2.524); }
+  .trio-view img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -50% 0; transition: opacity 0.45s ease; }
+  .trio-wide { display: block; opacity: 0; }
+  .trio-item[data-open] .trio-wide { opacity: 1; }
+  .trio-item[data-open] .trio-tall { opacity: 0; }
+  .trio-pick { display: block; position: absolute; inset: 0; z-index: 1; width: 100%; cursor: pointer; border-radius: inherit; }
+  .trio-pick:focus-visible { outline-offset: -5px; outline-color: currentColor; outline-width: 3px; }
+  .trio-item[data-open] .trio-pick { display: none; }
+  .trio-item:not([data-open]) .trio-hint { display: block; position: absolute; left: 1.5rem; bottom: 1.5rem; }
+  .trio-copy { height: 10.5rem; padding: 1.4rem 1.5rem; }
+  .trio-more { width: calc((min(100vw, 1280px) - 6.5rem) * 0.634 - 3rem); transition: opacity 0.3s ease 0.3s; }
+  .trio-item:not([data-open]) .trio-more { opacity: 0; visibility: hidden; transition: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────────
    SERVICES: one line winds down the page and draws every service.
    Stops alternate sides; on a phone the line runs down the margins.
 ───────────────────────────────────────────────────────────────── */
@@ -364,6 +395,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .trio-item, .trio-view img, .trio-more { transition: none; }
   .rise, .sketch-paint, .sketch-line, .sketch-spin, .sketch-sway, .sketch-float, .art-orbit, .art-type circle { animation: none; }
 }
 

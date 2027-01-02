@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from "framer-motion";
+import { Restaurants } from "@/components/sections/Restaurants";
 import { CONTENT } from "@/data/content";
 
 type Project = (typeof CONTENT.en.portfolio.projects)[number];
@@ -74,7 +75,10 @@ export function WorkShowcase() {
         <h2 className="section-headline">Real ones we have built.</h2>
         <Link href="/work" className="link inline-flex min-h-11 items-center text-[16px] font-semibold">See all work</Link>
       </div>
-      {PANELS.map(({ id, ...panel }, i) => <Panel key={id} {...panel} last={i === PANELS.length - 1} />)}
+      <div>
+        {PANELS.map(({ id, ...panel }, i) => <Panel key={id} {...panel} last={i === PANELS.length - 1} />)}
+      </div>
+      <Restaurants className="py-16 md:py-28" />
     </section>
   );
 }
