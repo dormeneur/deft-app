@@ -37,6 +37,42 @@ export const CONTENT = {
     portfolio: {
       title: "Selected work",
       sub: "Client sites, business software and products we have built and still maintain.",
+      // Shown together as one collection (sections/Restaurants), never as separate rows
+      restaurants: [
+        {
+          id: "saffron",
+          name: "Saffron",
+          category: "Indian restaurant, Sukhumvit 11",
+          desc: "The site tells the time. Turn the dial and the sky, the dish and the booking all change with the hour.",
+          href: "https://saffron-taupe.vercel.app",
+          bg: "#FDB515",
+          fg: "#2E0F2B",
+          wide: "Saffron home page at half past twelve: a dial of petals around a biryani on a yellow ground",
+          tall: "Saffron on a phone at half past nine at night, the page turned deep plum",
+        },
+        {
+          id: "pepe",
+          name: "Pepé",
+          category: "Modern Asian and wine, Sukhumvit 16",
+          desc: "The restaurant's own poster, brought to life. Guests set a table with dishes and send it as a booking.",
+          href: "https://pepe-ashen-sigma.vercel.app",
+          bg: "#FFEEDD",
+          fg: "#14110F",
+          wide: "Pepé home page: Eat Drink Mingle in heavy black type over a couple drawn in red",
+          tall: "Pepé on a phone, with the red couple under the headline",
+        },
+        {
+          id: "bratbox",
+          name: "Bratbox",
+          category: "Wood-fired pizza and bratwurst, Ekkamai 21",
+          desc: "The name burns in live fire. Scroll and a pizza box opens in 3D, slice by slice.",
+          href: "https://bratbox-kappa.vercel.app",
+          bg: "#1D0C08",
+          fg: "#F6EAD7",
+          wide: "Bratbox home page: the name in blackletter standing in flames",
+          tall: "Bratbox on a phone, a 3D pizza box opening on a whole pizza",
+        },
+      ],
       projects: [
         {
           id: "emporium-tailors",

@@ -54,6 +54,11 @@ Home page order: `Hero` → `WorkShowcase` → `HowItWorks` → `Film` → `Capa
 `FounderSnippet` → `FAQ` → `FinalCTA`. Inner pages open with `PageHeader` (the `h1`), except `/about`,
 which uses `FounderSnippet headingAs="h1"`.
 
+**The restaurants collection** (`Restaurants`, styles under `.trio`): the restaurant sites are one collection, on
+the home page after the work panels and at the top of `/work` (`#restaurants`), never separate project rows. Entries
+live in `CONTENT.en.portfolio.restaurants`. Each needs `<id>-1.webp` (laptop, 1600 x 1000) and `<id>-2.webp` (phone,
+390 x 844 shape); the panel widths are worked out for exactly three, so a fourth means redoing that sum.
+
 **The hero sketch** (`components/sketch/`) is the site's signature: type a business name and a themed site
 is painted on a laptop and a phone. `SketchSite` is sized only in `cqw`, artwork is SVG in `art.tsx`, and
 `store.ts` carries the name to `FinalCTA`, `BookingBand` and the Cal.com notes. Laptop copy starts at
