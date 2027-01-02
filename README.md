@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Deft
 
-## Getting Started
+Website for [Deft](https://withdeft.pages.dev/), a Bangkok studio that builds websites and business software.
+Visitors see a free demo of their site before they pay.
 
-First, run the development server:
+Static Next.js 16 (App Router), Tailwind v4, hosted on Cloudflare Pages.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build    # type-checks and prerenders every route
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Settings go in `.env.local`. Analytics and the Desk copy are skipped when their value is missing.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Used for |
+|---|---|
+| `NEXT_PUBLIC_EMAILJS_*` | Contact form |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics |
+| `NEXT_PUBLIC_DESK_URL` | Copies form messages to Deft Desk |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Change the content
 
-## Learn More
+| To change | Edit |
+|---|---|
+| Plans, service prices, plan comparison | `src/data/pricing.ts` |
+| Services, process, portfolio | `src/data/content.ts` |
+| FAQ | `src/components/sections/FAQ.tsx` |
+| Contact details, site URL, navigation | `src/lib/site.ts` |
+| Articles | `content/insights/*.mdx` |
 
-To learn more about Next.js, take a look at the following resources:
+## Ship it
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`main` deploys to production. Push any other branch to get a preview at
+`https://<branch>.withdeft.pages.dev`, and merge once it is approved.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Architecture and design rules are in [CLAUDE.md](CLAUDE.md).

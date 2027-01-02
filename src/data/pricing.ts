@@ -221,3 +221,27 @@ export const SERVICES: { group: string; items: { name: string; note?: string; pr
     ],
   },
 ];
+
+// Prices in the comparison come from SERVICES, so the two can never disagree.
+function addOn(name: string, per = " a month") {
+  const item = SERVICES.flatMap((g) => g.items).find((s) => s.name === name);
+  if (!item) throw new Error(`No service called "${name}" in SERVICES`);
+  return `Add ${item.price}${per}`;
+}
+
+// Plan comparison on /pricing. Cells follow the order of PRICING.plans.
+export const COMPARE: { name: string; cells: [string, string, string] }[] = [
+  { name: "Pages", cells: ["3–5", "Up to 10", "Up to 10"] },
+  { name: "English and Thai", cells: ["Included", "Included", "Included"] },
+  { name: "Unlimited changes", cells: ["Included", "Included", "Included"] },
+  { name: "Gallery or blog", cells: ["Not included", "Included", "Included"] },
+  { name: "Online booking", cells: [addOn("Booking or ordering system", " once"), "Included", "Included"] },
+  { name: "Dashboard and online payments", cells: ["Not included", "Not included", "Included"] },
+  { name: "Google profile and review replies", cells: [addOn("Google Maps and reviews"), "Included", "Included"] },
+  { name: "LINE broadcasts", cells: [addOn("LINE broadcasts"), "4 a month", "4 a month"] },
+  { name: "Local SEO every month", cells: [addOn("Local SEO"), addOn("Local SEO"), "Included"] },
+  { name: "Facebook and Instagram posts", cells: [addOn("Social posts"), addOn("Social posts"), "12 a month"] },
+  { name: "Reels, filmed and edited", cells: [addOn("4 reels"), addOn("4 reels"), "4 a month"] },
+  { name: "Facebook and Instagram ads", cells: [addOn("Facebook and Instagram ads"), addOn("Facebook and Instagram ads"), "Included"] },
+  { name: "Google ads", cells: [addOn("Google ads"), addOn("Google ads"), addOn("Google ads")] },
+];

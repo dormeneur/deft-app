@@ -8,6 +8,7 @@ const FAQS = [
     { q: "What if I want something changed?", a: "Tell us and we change it. If you don't like something, we redo it the way you ask, as many times as you need. Every plan has unlimited changes, covered by the monthly fee. We work on one request at a time, and we'll quote separately for new pages or features." },
     { q: "What does the monthly fee cover?", a: "Unlimited changes, maintenance, and keeping your site up and running. You don't get a separate bill each time you want something updated." },
     { q: "Can you manage my domain too?", a: "Yes. Tell us which domains you have and we'll look after them for you, including setup, renewals and SEO. If you don't have one yet, we'll help you choose it." },
+    { q: "How do ads work, and who pays for them?", a: "We set up and run the ads; you pay for the ad spend separately, at cost. Facebook and Instagram ads are part of Run It All. On their own, they are ฿4,500 a month for up to ฿20,000 of ad spend, then 15% of anything above that. Google ads cost the same. The ad account is in your own name, so you keep it." },
     { q: "Can I start small and move up later?", a: "Yes. Upgrade whenever you like, and what you've already paid is credited toward the higher plan." },
     { q: "Do you build bilingual English and Thai websites?", a: "Yes, bilingual is our default. Emporium Tailors is a live example." },
     { q: "What if I already have a website?", a: "We can redesign it or start fresh, whichever suits you. Either way you see the result before you pay a baht." },
